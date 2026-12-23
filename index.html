@@ -5,6 +5,35 @@
 @media print{@page{size:A4;margin:8mm}body{background:white!important}.shell,.mobilebar,.toast,.modal-backdrop,#app,#projector{display:none!important}.printarea{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2mm;row-gap:1mm;align-content:start}.printcard{break-inside:avoid;border:1px dashed #999;padding:1mm}.printcard svg{width:100%;height:auto}.printarea.single{grid-template-columns:1fr}.printarea.single .printcard{width:85%;margin:0 auto}}
 .qr-box{display:flex;justify-content:center;margin:16px auto;background:white;padding:8px;width:fit-content;border:1px solid #dbe8eb;border-radius:12px}
 details.panel summary{font-weight:700;cursor:pointer}
+
+/* Portal release metadata, after content (not fixed over the interface). */
+.main{display:flex;flex-direction:column}.main-content{flex:1;min-width:0}.portal-version{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:16px 0 0;margin-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.portal-version strong{color:var(--ink);font-variant-numeric:tabular-nums}.portal-version span:first-child{font-weight:700}
+/* Fast editor and evidence panels */
+.editor-context{padding:15px;margin:8px 0 14px}
+.editor-tools{background:#edf4f6;border-radius:12px;padding:12px;margin-bottom:12px}
+.editor-tools .row{margin-top:10px}
+.editor-question{background:#fff;border:1px solid #dce4ed;padding:16px}
+.answer-edit{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:8px}
+.answer-key{display:flex;align-items:center;gap:6px;margin:0}
+.answer-key input{width:auto;min-height:0;accent-color:var(--primary);cursor:pointer}
+.answer-edit:has(input[type=radio]:checked){background:#e4f5ed;border-radius:8px;outline:2px solid #5dac8b;outline-offset:2px}
+.editor-question textarea{min-height:75px}
+.advanced{margin-top:14px;padding:12px 0;border-top:1px solid var(--line)}
+.advanced summary{font-weight:650;color:var(--primary);cursor:pointer;margin-bottom:10px}
+.editor-save{position:sticky;bottom:0;background:#fff;padding:13px 0;border-top:1px solid var(--line);z-index:2}
+.paste-example{background:#edf4f6;border-radius:9px;padding:12px;white-space:pre-wrap;font:inherit;font-size:13px}
+.preview-projector{background:#102a3c;color:white;border-radius:12px;padding:16px}
+.preview-projector section+section{margin-top:18px;border-top:1px solid #ffffff44;padding-top:15px}
+.preview-projector .stem{font-size:20px;font-weight:700;margin:10px 0}
+.preview-projector .options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.preview-projector .option{padding:10px;border:1px solid #ffffff44;border-radius:9px;display:flex;gap:10px}
+.preview-projector img{max-width:100%;max-height:180px;object-fit:contain}
+.learning-group{border:1px solid var(--line);border-top:4px solid #94a3b8;border-radius:12px;background:#fff;padding:12px;min-width:0}
+.learning-group.good{border-top-color:#168455}.learning-group.warn{border-top-color:#dba24c}.learning-group.bad{border-top-color:#b74540}
+.learning-group ul{padding-left:17px;margin:8px 0 0;overflow-wrap:anywhere}
+.learning-group li{margin-bottom:5px;font-size:13px}
+@media(max-width:550px){.preview-projector .options{grid-template-columns:1fr}.learning-group{padding:10px}.editor-save{position:static}.answer-edit{grid-template-columns:42px minmax(0,1fr)}}
+@media print{.printarea.reportprint{display:block!important;width:100%;font-size:11pt}.reportprint table{min-width:0;table-layout:fixed}.reportprint table th,.reportprint table td{padding:5px;overflow-wrap:anywhere}.reportprint h2{margin-top:18px}.report-group{break-inside:avoid}.reportprint .metric{padding:8px}.reportprint .metric strong{font-size:18px}}
 [hidden]{display:none!important}.scanner-wrap{max-width:720px;margin:0 auto;padding:14px 12px 48px}.scanner-brand{display:flex;align-items:center;gap:10px;margin-bottom:13px}.scanner-brand .logo{font-size:22px}.scanner-brand h1{font-size:23px;margin:0}.scanner-brand p{font-size:12px;margin:0}.camera-box{background:#102a3c;border-radius:15px;padding:13px;color:#fff;position:relative}.camera-box h2{font-size:21px;margin-bottom:5px;color:white}.camera-box .muted{color:#c2d4dd}.viewport{position:relative;aspect-ratio:4/3;background:#0b1b28;border-radius:10px;overflow:hidden;display:grid;place-items:center;margin:12px 0}.viewport video{width:100%;height:100%;object-fit:contain;display:block}.camera-placeholder{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:8px;color:#b6cbd7;padding:20px}/* Overlay shares the video content box and its contain scaling. */
 .viewport{aspect-ratio:var(--frame-aspect,4/3);max-height:480px;max-height:min(64svh,480px);width:100%}
 .viewport video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center}
@@ -21,13 +50,26 @@ details.panel summary{font-weight:700;cursor:pointer}
 .last-read{font-size:16px;line-height:1.5;font-weight:700;color:#d4f5e9;padding:8px 0}
 .camera-box #quickStudent{color:#17314b;background:#fff}
 .camera-box .field{margin:8px 0}
+/* Feedback over the actual camera, independent of grading correctness. */
+.alignment-guide .answer-mark{fill:none;stroke-width:3.5;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1px 1px #102a3c)}
+.alignment-guide .answer-mark.read{stroke:#14eb91}
+.alignment-guide .answer-mark.uncertain{stroke:#ffbf35;stroke-dasharray:5 3}
+.answer-help{fill:#ffbf35;font-weight:900;paint-order:stroke;stroke:#102a3c;stroke-width:2px;text-anchor:middle}
+.camera-feedback{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;pointer-events:none;display:grid;justify-items:center;gap:3px;text-align:center;min-width:150px;max-width:88%;padding:10px 14px;border:2px solid #8de6dd;border-radius:14px;background:#102a3ced;color:#fff;box-shadow:0 2px 14px #0007}
+.camera-feedback span{width:48px;height:48px;display:grid;place-items:center;font-size:38px;font-weight:900;line-height:1;border-radius:50%;background:#0f6d65;color:#fff}
+.camera-feedback[data-kind=good]{border-color:#52f3ae}.camera-feedback[data-kind=good] span{background:#168455}
+.camera-feedback[data-kind=warn]{border-color:#ffcb5f}.camera-feedback[data-kind=warn] span{background:#9a5d13}
+.camera-feedback strong{font-size:16px}.camera-feedback small{font-size:12px;line-height:1.25;color:#fff}
+.live-answers{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.answer-chip{font-size:13px;padding:4px 8px;border-radius:12px;background:#18493d;color:#b2fbd4;font-weight:750}.answer-chip.uncertain{background:#795322;color:#fff3dc}
+#cameraReceipt{margin:8px 0;font-weight:700;text-align:center;min-height:0}
 </style></head><body><div class="scanner-wrap">
- <header class="scanner-brand"><span class="logo">▣</span><div><h1>AulaCheck</h1><p class="muted">Escáner continuo · cámara en tiempo real · v0.2.1</p></div></header>
+ <header class="scanner-brand"><span class="logo">▣</span><div><h1>AulaCheck</h1><p class="muted">Escáner continuo · cámara en tiempo real · v0.3.1</p></div></header>
  <section class="panel" id="loader"><h2>Abrir sesión</h2><p>Desde AulaCheck, prepara el escáner de una sesión o carga el archivo de sesión JSON.</p><input id="loadFile" type="file" accept=".json,application/json"><p id="loaderError" class="bad"></p><div class="info">La cámara analiza las marcas en memoria. No se guardan ni se envían fotografías ni video.</div></section>
  <main id="scanner" hidden>
   <section class="panel"><p class="eyebrow" id="course"></p><h2 id="title"></h2><p class="muted smalltext" id="count"></p><div class="grid cols3"><div class="metric"><span class="smalltext">Registrados</span><strong id="done">0</strong></div><div class="metric"><span class="smalltext">Pendientes</span><strong id="pending">0</strong></div><div class="metric"><span class="smalltext">Ausentes</span><strong id="absent">0</strong></div></div><div class="bar" style="margin-bottom:0"><div id="progress"></div></div></section>
-  <section class="panel"><div class="grid"><div class="field"><label for="mode">Identificación de estudiantes</label><select id="mode"><option value="manual">Seleccionar nombre</option><option value="sequential">Avance automático</option><option value="qr">QR individual (si compatible)</option></select></div><div class="field"><label for="sensitivity">Tipo de marca</label><select id="sensitivity"><option value="grafito">Lápiz grafito / X (recomendado)</option><option value="tinta">Tinta / plumón</option><option value="alta">Alta sensibilidad (marcas muy claras)</option></select></div><div class="field"><label class="check"><input type="checkbox" id="auto" checked>Guardado automático si lectura clara</label><p class="muted smalltext">Las marcas dudosas, omisiones y reemplazos requieren revisión.</p></div></div></section>
-  <section class="camera-box"><p class="muted smalltext">Escaneando a</p><h2 id="activeStudent">Selecciona estudiante</h2><p class="muted smalltext" id="targetHelp"></p><div class="field"><label for="quickStudent" style="color:white">Estudiante</label><select id="quickStudent"></select></div><div class="row"><button class="secondary small" id="nextPending">Siguiente pendiente</button></div><div class="viewport"><video id="video" autoplay muted playsinline></video><div class="camera-placeholder" id="cameraPlaceholder"><strong>Cámara apagada</strong><span>Inicia la cámara trasera para leer las respuestas.</span></div><svg id="alignmentGuide" class="alignment-guide" hidden aria-hidden="true" preserveAspectRatio="xMidYMid meet"></svg></div><p id="alignmentStatus" class="alignment-status" hidden></p><canvas id="frame" hidden></canvas><div class="row"><button id="start">Activar cámara</button><button id="stop" class="secondary" hidden>Detener cámara</button></div><div class="message" id="message" role="status" aria-live="polite"></div><div id="lastRead" class="last-read" aria-live="polite"></div><div id="review" class="review" hidden><h3 id="reviewTitle" style="color:#17314b"></h3><p id="reviewNote" class="smalltext" style="color:#765018"></p><div class="grid cols3" id="reviewAnswers"></div><div class="row"><button id="saveReview">Confirmar y guardar</button><button id="cancelReview" class="secondary">Cancelar</button></div></div></section>
+  <section class="panel"><div class="grid"><div class="field"><label for="mode">Identificación de estudiantes</label><select id="mode"><option value="manual">Seleccionar nombre</option><option value="sequential">Avance automático</option><option value="qr">QR individual (si compatible)</option></select></div><div class="field"><label for="sensitivity">Tipo de marca</label><select id="sensitivity"><option value="grafito">Lápiz grafito / X (recomendado)</option><option value="tinta">Tinta / plumón</option><option value="alta">Alta sensibilidad (marcas muy claras)</option></select></div><div class="field"><label class="check"><input type="checkbox" id="auto" checked>Guardado automático si lectura clara</label><p class="muted smalltext">Las marcas dudosas, omisiones y reemplazos requieren revisión. El escáner intenta recuperar las marcas tenues antes de pedir ayuda.</p></div></div></section>
+  <section class="camera-box"><p class="muted smalltext">Escaneando a</p><h2 id="activeStudent">Selecciona estudiante</h2><p class="muted smalltext" id="targetHelp"></p><div class="field"><label for="quickStudent" style="color:white">Estudiante</label><select id="quickStudent"></select></div><div class="row"><button class="secondary small" id="nextPending">Siguiente pendiente</button></div><div class="viewport"><video id="video" autoplay muted playsinline></video><div class="camera-placeholder" id="cameraPlaceholder"><strong>Cámara apagada</strong><span>Inicia la cámara trasera para leer las respuestas.</span></div><svg id="alignmentGuide" class="alignment-guide" hidden aria-hidden="true" preserveAspectRatio="xMidYMid meet"></svg><div id="cameraFeedback" class="camera-feedback" hidden><span id="cameraIcon"></span><strong id="cameraHeadline"></strong><small id="cameraDetail"></small></div></div><div id="liveAnswers" class="live-answers" aria-label="Alternativas detectadas"></div><p class="smalltext muted" style="margin:5px 0;text-align:center">Círculos verdes = marcas leídas, no respuestas correctas.</p><div id="review" class="review" hidden><h3 id="reviewTitle" style="color:#17314b"></h3><p id="reviewNote" class="smalltext" style="color:#765018"></p><div class="grid cols3" id="reviewAnswers"></div><div class="row"><button class="secondary" id="retryRead">Reintentar lectura</button><button id="saveReview">Confirmar y guardar</button><button id="cancelReview" class="secondary">Cancelar</button></div></div><p class="smalltext muted" id="cameraReceipt" role="status" aria-live="polite"></p><p id="alignmentStatus" class="alignment-status" hidden></p><canvas id="frame" hidden></canvas><div class="row"><button id="start">Activar cámara</button><button id="stop" class="secondary" hidden>Detener cámara</button></div><div class="message" id="message" role="status" aria-live="polite"></div><div id="lastRead" class="last-read" aria-live="polite"></div></section>
   <section class="panel" style="margin-top:12px"><div class="between"><h2>Nómina del curso</h2><label class="check"><input type="checkbox" id="pendingOnly">Solo pendientes</label></div><input id="search" placeholder="Buscar por nombre o número"><div id="roster" class="roster"></div><div class="row" style="margin-top:12px"><button class="secondary small" id="manualButton">Ingreso manual</button><button class="secondary small" id="absentBtn">Ausente</button><button class="secondary small" id="norespBtn">Sin respuesta</button></div></section>
   <section class="panel"><h2>Sincronización</h2><label class="check"><input id="sync" type="checkbox">Sincronizar automáticamente con AulaCheck</label><p id="syncState" class="muted smalltext">Preparando la conexión directa al servidor…</p><button id="retrySync" type="button" class="secondary small">Reintentar pendientes</button><p class="smalltext">Antes de salir, exporta las respuestas y verifica que fueron registradas en la plataforma. No incluye imágenes ni nombres.</p></section>
   <footer class="scanner-footer"><p class="muted smalltext" id="localCount"></p><div class="row"><button id="export">Exportar respuestas JSON</button><button id="reset" class="secondary">Salir</button></div></footer>
@@ -129,39 +171,48 @@ const AC = (() => {
       const outer=r===11?22:18, samples=[];
       for(let a=0;a<24;a++){let t=a*Math.PI/12;for(let dr of [0,3]){const v=at(...map(x+Math.cos(t)*(outer+dr),y+Math.sin(t)*(outer+dr)));if(v!==null)samples.push(v);}}
       samples.sort((a,b)=>a-b);const paper=samples[Math.floor(samples.length*.65)]??light;
+      // Estimate local paper noise; the soft pass never samples the printed ring.
+      const median=samples[Math.floor(samples.length*.5)]??paper;
+      const spread=Math.max(0,paper-median);
       const threshold=Math.max(setting.abs,(paper-dark)*setting.rel);
+      const softThreshold=Math.max(sensitivity==='alta'?5:7,(paper-dark)*(sensitivity==='alta'?.025:.035),spread*2+3);
       const darkness=(dx,dy)=>Math.max(0,paper-(at(...map(x+dx,y+dy))??paper));
-      let total=0,count=0,eff=0,center=0,centerN=0;
-      for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++)if(dx*dx+dy*dy<=r*r){let d=darkness(dx,dy);total++;if(d>=threshold)count++;eff+=Math.min(1,d/(threshold*2));if(dx*dx+dy*dy<=r*r*.22){centerN++;if(d>=threshold)center++;}}
-      const coverage=count/total,weighted=eff/total,central=center/centerN;
-      let cross=0,arms=0;
-      // Four arms must reach outward from the center, permitting a hand-drawn X.
-      for(let angle=0;angle<Math.PI/2;angle+=Math.PI/18){
-        let scores=[];
-        for(let j=0;j<4;j++){let t=angle+j*Math.PI/2,c=Math.cos(t),s=Math.sin(t),hit=0,k=0;
-          for(let d=r*.35;d<=r*.86;d+=1.2){let v=0;for(let off of [-1.6,0,1.6])v=Math.max(v,darkness(c*d-s*off,s*d+c*off));hit+=v>=threshold?1:0;k++;}
-          scores.push(hit/k);
+      function measure(radius,cutoff){
+        let total=0,count=0,eff=0,center=0,centerN=0;
+        for(let dy=-radius;dy<=radius;dy++)for(let dx=-radius;dx<=radius;dx++)if(dx*dx+dy*dy<=radius*radius){let d=darkness(dx,dy);total++;if(d>=cutoff)count++;eff+=Math.min(1,d/(cutoff*2));if(dx*dx+dy*dy<=radius*radius*.22){centerN++;if(d>=cutoff)center++;}}
+        const coverage=count/total,weighted=eff/total,central=center/centerN;
+        let cross=0,arms=0;
+        for(let angle=0;angle<Math.PI/2;angle+=Math.PI/18){
+          let scores=[];
+          for(let j=0;j<4;j++){let t=angle+j*Math.PI/2,c=Math.cos(t),s=Math.sin(t),hit=0,k=0;
+            for(let d=radius*.31;d<=radius*.83;d+=1.2){let v=0;for(let off of [-1.5,0,1.5])v=Math.max(v,darkness(c*d-s*off,s*d+c*off));hit+=v>=cutoff?1:0;k++;}
+            scores.push(hit/k);
+          }
+          const score=Math.min(...scores),mean=scores.reduce((a,b)=>a+b,0)/4;if(score>cross||(score===cross&&mean>arms)){cross=score;arms=mean;}
         }
-        const score=Math.min(...scores);if(score>cross){cross=score;arms=scores.reduce((a,b)=>a+b,0)/4;}
+        return {coverage,weighted,central,cross,arms};
       }
-      // Dark/graphite fill, partial centered shading, or two crossing strokes.
+      const m=measure(r,threshold),soft=sensitivity==='tinta'?m:measure(r+1,Math.min(threshold,softThreshold));
+      const {coverage,weighted,central,cross,arms}=m;
       const strong=(coverage>=.48&&weighted>=.21)||(coverage>=.24&&central>=.46&&weighted>=.16)||(coverage>=.095&&central>=.16&&cross>=.59&&arms>=.73&&weighted>=.075);
-      const trace=coverage>=.055&&weighted>=.045;
-      return {coverage,weighted,central,cross,strong,trace};
+      const recovered=sensitivity!=='tinta'&&((soft.coverage>=.39&&soft.weighted>=.17)||(soft.coverage>=.24&&soft.central>=.35&&soft.weighted>=.13)||(soft.coverage>=.075&&soft.central>=.13&&soft.cross>=.57&&soft.arms>=.72&&soft.weighted>=.045));
+      const trace=(coverage>=.055&&weighted>=.045)||(sensitivity!=='tinta'&&soft.coverage>=.06&&soft.weighted>=.045);
+      return {coverage,weighted,central,cross,strong,recovered,trace};
     }
-    function classify(marks){
+    function classify(marks,geometry){
       const order=marks.map((m,i)=>({...m,i})).sort((a,b)=>b.weighted-a.weighted);
-      const strong=order.filter(m=>m.strong),values=marks.map(m=>Math.round(m.coverage*100)/100);
-      if(strong.length===1&&order.filter(m=>m.i!==strong[0].i).every(m=>!m.trace))return {state:'ok',value:strong[0].i,values};
-      if(!order.some(m=>m.trace))return {state:'blank',value:null,values};
-      return {state:'doubt',value:null,values};
+      const strong=order.filter(m=>m.strong||m.recovered),values=marks.map(m=>Math.round(m.coverage*100)/100),candidates=order.filter(m=>m.trace||m.strong||m.recovered).map(m=>m.i);
+      if(strong.length===1&&order.filter(m=>m.i!==strong[0].i).every(m=>!m.trace))return {state:'ok',value:strong[0].i,values,geometry,candidates,confidence:strong[0].strong?'strong':'soft'};
+      if(!candidates.length)return {state:'blank',value:null,values,geometry,candidates};
+      return {state:'doubt',value:null,values,geometry,candidates};
     }
-    const rows=Array.from({length:l.rows},(_,i)=>classify([0,1,2,3].map(j=>ink(...l.bubble(i,j),11))));
+    function projected(x,y,r){const [cx,cy]=map(x,y);const edge=[map(x+r,y),map(x-r,y),map(x,y+r),map(x,y-r)];return {x:cx,y:cy,r:edge.reduce((sum,p)=>sum+Math.hypot(p[0]-cx,p[1]-cy),0)/4};}
+    const rows=Array.from({length:l.rows},(_,i)=>classify([0,1,2,3].map(j=>ink(...l.bubble(i,j),11)),[0,1,2,3].map(j=>projected(...l.bubble(i,j),19))));
     // The printed circle outline should be visible independently of marks; verifies template grid.
     let rings=0,totalRings=0;
     for(let i=0;i<l.rows;i++)for(let j=0;j<4;j++){const[x,y]=l.bubble(i,j);let vals=[];for(let a=0;a<12;a++){let angle=a*Math.PI/6;let range=[15.5,17,18.5].map(r=>at(...map(x+Math.cos(angle)*r,y+Math.sin(angle)*r))).filter(v=>v!==null);if(range.length)vals.push(Math.min(...range)<cut?1:0)}if(vals.length&&vals.reduce((a,b)=>a+b,0)/vals.length>.45)rings++;totalRings++;}
     if(rings/totalRings<.65)return {ok:false,reason:'Plantilla o tamaño incorrectos'};
-    const rating=self?classify([0,1,2].map(j=>ink(120+j*180,l.selfY,8))):null;
+    const rating=self?classify([0,1,2].map(j=>ink(120+j*180,l.selfY,8)),[0,1,2].map(j=>projected(120+j*180,l.selfY,16))):null;
     const extra=rows.slice(n).some(r=>r.state!=='blank');
     return {ok:true,rows:rows.slice(0,n),answers:rows.slice(0,n).map(r=>r.value),rating,extra,doubt:rows.slice(0,n).some(r=>r.state==='doubt')||rating?.state==='doubt'||extra,points:best.points.map(p=>[p.x,p.y])};
   }
@@ -170,7 +221,7 @@ const AC = (() => {
 if(typeof module!=='undefined')module.exports=AC;
 
 const $=s=>document.querySelector(s),ABC=AC.ABC,esc=AC.esc;
-const st={packet:null,bridgeInit:null,records:new Map(),existing:new Map(),student:null,mode:'manual',sensitivity:'grafito',auto:true,sync:false,bridgeReady:false,stream:null,detector:null,loop:false,reading:false,candidate:null,stable:0,lastSig:'',blocked:false,clearFrames:0,review:null,send:new Map(),audio:null,generation:0,queueBusy:false,queueTimer:null,retryMs:1500,syncInfo:'',fatal:false};
+const st={packet:null,bridgeInit:null,records:new Map(),existing:new Map(),student:null,mode:'manual',sensitivity:'grafito',auto:true,sync:false,bridgeReady:false,stream:null,detector:null,loop:false,reading:false,candidate:null,stable:0,observations:0,lastVisual:null,lastSig:'',blocked:false,clearFrames:0,review:null,send:new Map(),audio:null,generation:0,queueBusy:false,queueTimer:null,retryMs:1500,syncInfo:'',fatal:false};
 const form=$('#loader'), main=$('#scanner'), vid=$('#video'), canvas=$('#frame'), ctx=canvas.getContext('2d',{willReadFrequently:true}), message=$('#message');
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
 const statusLabel={ok:'Registrado',absent:'Ausente',noresponse:'Sin respuesta',pending:'Pendiente'};
@@ -182,7 +233,7 @@ function parsePacket(p){
 }
 function install(p,connected=false){
  stopCamera();clearTimeout(st.queueTimer);st.generation++;st.queueBusy=false;st.retryMs=1500;st.fatal=false;st.syncInfo='';st.packet=parsePacket(p);st.records.clear();st.existing=new Map((p.already||[]).map(x=>[x.student,x.status]));st.send.clear();st.student=p.roster.find(x=>!st.existing.has(x.id))?.id||p.roster[0].id;
- st.blocked=false;st.review=null;st.candidate=null;st.stable=0;$('#lastRead').textContent='';form.hidden=true;main.hidden=false;
+ st.blocked=false;st.review=null;st.lastVisual=null;resetReading();$('#cameraReceipt').textContent='';$('#review').hidden=true;$('#liveAnswers').innerHTML='';$('#lastRead').textContent='';form.hidden=true;main.hidden=false;
  $('#course').textContent=p.course;$('#title').textContent=p.title;$('#count').textContent=p.count+' preguntas'+(p.selfAssessment?' · autoevaluación':'');
  st.bridgeReady=connected;$('#sync').checked=true;st.sync=true;if(directAllowed())testGateway();else if(!connected)connectBridge();
  renderRoster();renderTarget();renderProgress();alertMsg('Selecciona un estudiante e inicia la cámara.','info');
@@ -202,7 +253,7 @@ function renderTarget(){
  const r=st.packet.roster.find(x=>x.id===st.student);$('#activeStudent').textContent=st.mode==='qr'?'Identificación por QR':r?r.number+'. '+r.name:'Nómina completada';$('#targetHelp').textContent=st.mode==='qr'?'Se requiere un QR AC válido en la misma hoja.':r&&statusFor(r.id)!=='pending'?'Registro previo: se pedirá confirmar el reemplazo.':'Verifica que el nombre coincida con la hoja.';
  $('#quickStudent').disabled=st.mode==='qr';$('#nextPending').disabled=st.mode==='qr';$('#absentBtn').disabled=!r||st.mode==='qr';$('#norespBtn').disabled=!r||st.mode==='qr';$('#manualButton').disabled=!r||st.mode==='qr';
 }
-function selectStudent(id){st.student=id;st.stable=0;st.lastSig='';st.review=null;$('#review').hidden=true;renderRoster();renderTarget();if(st.blocked)alertMsg('Retira el ticket anterior antes de leer el siguiente.','warn');else alertMsg('Acerca el ticket de '+st.packet.roster.find(r=>r.id===id).name+'.','info');}
+function selectStudent(id){st.student=id;resetReading();st.review=null;$('#review').hidden=true;renderRoster();renderTarget();if(st.blocked)alertMsg('Retira el ticket anterior antes de leer el siguiente.','warn');else alertMsg('Acerca el ticket de '+st.packet.roster.find(r=>r.id===id).name+'.','info');}
 function playTone(){try{if(!st.audio)return;let osc=st.audio.createOscillator(),g=st.audio.createGain();osc.frequency.value=880;g.gain.setValueAtTime(.1,st.audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,st.audio.currentTime+.16);osc.connect(g);g.connect(st.audio.destination);osc.start();osc.stop(st.audio.currentTime+.18)}catch(e){}try{navigator.vibrate?.(80)}catch(e){}}
 // The fixed guide is computed from the exact printed marker centers and the whole video.
 // Drawing feedback never changes recognition thresholds, stable frames or synchronization.
@@ -215,7 +266,7 @@ function guideGeometry(w,h,count,self,points=null){
 }
 function alignmentFeedback(r){
  const svg=$('#alignmentGuide'),label=$('#alignmentStatus'),w=canvas.width,h=canvas.height;
- if(!st.stream||!st.packet||!w||!h){svg.setAttribute('hidden','');label.hidden=true;return;}
+ if(!st.stream||!st.packet||!w||!h){svg.setAttribute('hidden','');label.hidden=true;cameraVisual(null);return;}
  // "hidden" is an HTML attribute; use it explicitly on SVG so it works across mobile browsers.
  svg.removeAttribute('hidden');label.hidden=false;
  const points=r&&r.ok&&Array.isArray(r.points)&&r.points.length===4&&r.points.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite))?r.points:null;
@@ -226,7 +277,29 @@ function alignmentFeedback(r){
  if(label.textContent!==hint)label.textContent=hint;
  const path=anchors.map(([x,y])=>x.toFixed(2)+','+y.toFixed(2)).join(' ');
  const rects=anchors.map(([x,y])=>'<rect class="guide-square" x="'+(x-side/2).toFixed(2)+'" y="'+(y-side/2).toFixed(2)+'" width="'+side.toFixed(2)+'" height="'+side.toFixed(2)+'" rx="'+(side*.08).toFixed(2)+'"/>').join('');
- svg.innerHTML='<polygon class="guide-line" points="'+path+'"/>'+rects;
+ const overlay=points?(st.review?.r?.rows||(st.blocked&&st.lastVisual?st.lastVisual.rows:r.rows)||[]).map((q,i)=>{
+   const row=r.rows?.[i],geo=row?.geometry;if(!geo)return '';
+   const found=q.state==='ok'?[q.value]:q.candidates||[];
+   const marks=found.map(j=>{const g=geo[j];return g?'<circle class="answer-mark '+(q.state==='ok'?'read':'uncertain')+'" cx="'+g.x.toFixed(2)+'" cy="'+g.y.toFixed(2)+'" r="'+g.r.toFixed(2)+'"/>':'';}).join('');
+   const g=geo[0];return marks+(q.state!=='ok'&&g?'<text class="answer-help" x="'+(g.x-g.r*2.1).toFixed(2)+'" y="'+(g.y+g.r*.4).toFixed(2)+'" font-size="'+(g.r*1.6).toFixed(2)+'">?</text>':'');
+ }).join(''):'';
+ svg.innerHTML='<polygon class="guide-line" points="'+path+'"/>'+rects+overlay;
+ cameraVisual(points?r:null);
+}
+function cameraVisual(r=null){
+ const panel=$('#cameraFeedback'),receipt=$('#cameraReceipt'),answers=$('#liveAnswers');
+ if(!panel||!receipt||!answers)return;
+ const v=st.lastVisual,send=v&&st.send.get(v.op),review=st.review;
+ const shown=review?.r?.rows||((st.blocked&&v)?v.rows:r?.rows)||[];
+ answers.innerHTML=shown.map((q,i)=>'<span class="answer-chip '+(q.state==='ok'?'read':'uncertain')+'">P'+(i+1)+' '+(q.state==='ok'?ABC[q.value]:q.state==='blank'?'—':'?')+'</span>').join('');
+ const details=review?.r?.rows?.map((q,i)=>q.state!=='ok'?'P'+(i+1):null).filter(Boolean).join(', ')||'';
+ let icon='',headline='',detail='',kind='';
+ if(review){icon='?';headline='Necesita revisión';detail=(details?'Revisa '+details:'Confirma la lectura')+(review.r?.extra?' · marcas adicionales':'');kind='warn';}
+ else if(st.blocked&&v){icon=send==='rechazado'?'!':'✓';headline=send==='confirmado'?'Guardado en el portal':send==='rechazado'?'Registro no confirmado':'Ticket leído';detail=send==='confirmado'?'Retira la hoja':send==='rechazado'?'Revisa sincronización':'Pendiente de confirmar · retira la hoja';kind=send==='confirmado'?'good':send==='rechazado'?'warn':'local';}
+ else if(st.blocked){icon='!';headline='Retira la hoja';detail='No se guardó este ticket';kind='warn';}
+ panel.hidden=!st.stream||!icon;panel.dataset.kind=kind;
+ $('#cameraIcon').textContent=icon;$('#cameraHeadline').textContent=headline;$('#cameraDetail').textContent=detail;
+ const receiptText=v?(send==='confirmado'?'✓ Confirmado en portal':send==='rechazado'?'! No confirmado':'✓ Leído · pendiente de confirmar')+' · '+v.name:'';if(receipt.textContent!==receiptText)receipt.textContent=receiptText;
 }
 function setPreviewAspect(){
  if(vid.videoWidth&&vid.videoHeight)document.querySelector('.viewport').style.setProperty('--frame-aspect',vid.videoWidth+' / '+vid.videoHeight);
@@ -242,14 +315,14 @@ async function startCamera(){
  st.loop=true;alertMsg('Calza los cuatro cuadros negros dentro de las guías.','info');loop();
  }catch(e){stopCamera();alertMsg('No fue posible activar la cámara: '+e.message+'. Comprueba los permisos y HTTPS.','error');}
 }
-function stopCamera(){$('#alignmentGuide').setAttribute('hidden','');$('#alignmentStatus').hidden=true;st.loop=false;st.stream?.getTracks().forEach(t=>t.stop());st.stream=null;vid.srcObject=null;$('#start').hidden=false;$('#stop').hidden=true;$('#cameraPlaceholder').hidden=false;ctx.clearRect(0,0,canvas.width,canvas.height);}
-function resetReading(){st.stable=0;st.lastSig='';st.candidate=null;}
+function stopCamera(){$('#cameraFeedback').hidden=true;$('#liveAnswers').innerHTML='';$('#alignmentGuide').setAttribute('hidden','');$('#alignmentStatus').hidden=true;st.loop=false;st.stream?.getTracks().forEach(t=>t.stop());st.stream=null;vid.srcObject=null;$('#start').hidden=false;$('#stop').hidden=true;$('#cameraPlaceholder').hidden=false;ctx.clearRect(0,0,canvas.width,canvas.height);}
+function resetReading(){st.stable=0;st.observations=0;st.lastSig='';st.candidate=null;}
 function classifyText(r){return r.state==='doubt'?'Dudosa':r.state==='blank'?'Omitida':ABC[r.value]}
 async function loop(){
  if(!st.loop)return;
  if(!st.reading){st.reading=true;try{
  if(vid.readyState>=2&&vid.videoWidth&&vid.videoHeight){
-  const scale=Math.min(1,900/Math.max(vid.videoWidth,vid.videoHeight));canvas.width=Math.round(vid.videoWidth*scale);canvas.height=Math.round(vid.videoHeight*scale);ctx.drawImage(vid,0,0,canvas.width,canvas.height);
+  const scale=Math.min(1,1080/Math.max(vid.videoWidth,vid.videoHeight));canvas.width=Math.round(vid.videoWidth*scale);canvas.height=Math.round(vid.videoHeight*scale);ctx.drawImage(vid,0,0,canvas.width,canvas.height);
   const image=ctx.getImageData(0,0,canvas.width,canvas.height); // RAM only; discarded on next frame.
   let r=AC.scan(image,st.packet.count,st.packet.selfAssessment,st.sensitivity);
   if(st.blocked){if(!r.ok){st.clearFrames++;if(st.clearFrames>=3){st.blocked=false;st.clearFrames=0;resetReading();alertMsg('Listo para el siguiente ticket.','info')}}else st.clearFrames=0;}
@@ -264,12 +337,14 @@ async function loop(){
     if(student){
       const sig=JSON.stringify([student,r.answers,r.rows.map(x=>x.state),r.rating?.state,r.rating?.value,r.extra]);
       if(sig===st.lastSig)st.stable++;else{st.lastSig=sig;st.stable=1;}
-      if(st.stable>=3){
+      st.observations++;
+      const prev=statusFor(student)!=='pending',uncertain=r.doubt||r.answers.includes(null)||r.rating?.state==='blank',soft=r.rows.some(x=>x.confidence==='soft')||r.rating?.confidence==='soft';
+      const required=uncertain?7:soft?4:3;
+      if(st.stable>=required||(uncertain&&st.observations>=12&&st.stable>=2)){
        resetReading();
-       const prev=statusFor(student)!=='pending';
-       if(r.doubt||r.answers.includes(null)||r.rating?.state==='blank'||prev||!st.auto){review(student,r,prev);}
+       if(uncertain||prev||!st.auto){review(student,r,prev);}
        else commit(student,'ok',r.answers,r.rating?.value??null,st.mode==='qr'?'qr':'camera',false);
-      }else alertMsg('Marcas detectadas · verificando estabilidad…','info');
+      }else alertMsg(uncertain?'Buscando marcas tenues… mantén la hoja estable.':'Marcas detectadas · verificando estabilidad…','info');
     }else if(st.mode!=='qr'){alertMsg('Selecciona un estudiante antes de escanear.','warn')}
   }
   try{setPreviewAspect();alignmentFeedback(r)}catch(_){/* Guidance is optional; scanning is unchanged. */}
@@ -278,22 +353,22 @@ async function loop(){
  if(st.loop)setTimeout(loop,360);
 }
 function review(student,r,prev){
- st.review={student,r,prev};const name=st.packet.roster.find(x=>x.id===student)?.name||'';
+ st.review={student,r,prev};cameraVisual(r);const name=st.packet.roster.find(x=>x.id===student)?.name||'';
  $('#review').hidden=false;$('#reviewTitle').textContent='Verificar · '+name;
  $('#reviewNote').textContent=(r.extra?'Hay marcas fuera de las preguntas activas. ':'')+(prev?'Ya existe un resultado: guardar lo reemplazará. ':'')+(r.doubt?'Se detectaron marcas dudosas. Revísalas.':'Comprueba las respuestas antes de guardar.');
- $('#reviewAnswers').innerHTML=r.rows.map((q,i)=>'<label>Pregunta '+(i+1)+' · '+classifyText(q)+'<select data-q="'+i+'"><option value="" '+(q.value===null?'selected':'')+'>Omitida / sin marca</option>'+ABC.split('').map((a,j)=>'<option value="'+j+'" '+(q.value===j?'selected':'')+'>'+a+'</option>').join('')+'</select></label>').join('')+(st.packet.selfAssessment?'<label>Autoevaluación<select id="reviewRating"><option value="">No indicada</option>'+['Comprendí','Tengo dudas','Necesito ayuda'].map((a,j)=>'<option value="'+j+'" '+(r.rating?.value===j?'selected':'')+'>'+a+'</option>').join('')+'</select></label>':'');
+ $('#reviewAnswers').innerHTML=r.rows.map((q,i)=>'<label>Pregunta '+(i+1)+' · '+classifyText(q)+'<select data-q="'+i+'">'+(q.state==='doubt'?'<option value="?" selected>Selecciona una respuesta</option>':'')+'<option value="" '+(q.state==='blank'?'selected':'')+'>Omitida / sin marca</option>'+ABC.split('').map((a,j)=>'<option value="'+j+'" '+(q.value===j?'selected':'')+'>'+a+'</option>').join('')+'</select></label>').join('')+(st.packet.selfAssessment?'<label>Autoevaluación<select id="reviewRating">'+(r.rating?.state==='doubt'?'<option value="?" selected>Selecciona una respuesta</option>':'')+'<option value="">No indicada</option>'+['Comprendí','Tengo dudas','Necesito ayuda'].map((a,j)=>'<option value="'+j+'" '+(r.rating?.value===j?'selected':'')+'>'+a+'</option>').join('')+'</select></label>':'');
  alertMsg('Revisión requerida. No se ha guardado todavía.','warn');
 }
 function commit(student,status,answers=[],selfAssessment=null,method='manual',replace=false){
  if(statusFor(student)!=='pending'&&!replace){alertMsg('Ya existe un registro. Confirma antes de reemplazarlo.','warn');return;}
  const r={student,status,answers,selfAssessment,method,replace,op:uuid()};
- st.records.set(student,r);st.review=null;$('#review').hidden=true;resetReading();st.blocked=!!st.stream;st.clearFrames=0;
+ st.records.set(student,r);st.lastVisual=status==='ok'?{op:r.op,name:st.packet.roster.find(x=>x.id===student)?.name||'',rows:answers.map(value=>({state:value===null?'blank':'ok',value}))}:null;st.review=null;$('#review').hidden=true;resetReading();st.blocked=!!st.stream;st.clearFrames=0;
  $('#lastRead').textContent=status==='ok'?'Última lectura: '+answers.map((v,i)=>'P'+(i+1)+' '+(v===null?'—':ABC[v])).join(' · '):'Último registro: '+statusLabel[status];
  playTone();const name=st.packet.roster.find(x=>x.id===student)?.name||'';
  alertMsg(name+' · '+(status==='ok'?'respuestas guardadas en memoria':statusLabel[status])+ (st.blocked?'. Retira la hoja antes de continuar.':''),'good');
  if(st.mode==='sequential'){st.student=student;st.student=nextStudent();}
  renderRoster();renderTarget();renderProgress();
- if(st.sync)sendOne(r);
+ if(st.sync)sendOne(r);cameraVisual();
 }
 function bridgeAllowed(p=st.packet){
  try{const url=new URL(p.openerOrigin);return !!window.opener&&!!p.bridgeKey&&url.protocol==='https:'&&(/(^|\.)googleusercontent\.com$/.test(url.hostname)||url.hostname==='script.google.com');}catch(e){return false}
@@ -379,6 +454,7 @@ function connectBridge(){
 }
 function syncStatus(){
  const saved=[...st.records.values()].filter(r=>st.send.get(r.op)==='confirmado').length,pending=st.records.size-saved;
+ if(st.lastVisual)cameraVisual();
  $('#syncState').textContent=saved+' confirmados por el servidor · '+pending+' aún sin confirmar. '+(st.syncInfo|| (pending?'Esperando confirmación…':''));
 }
 function sendOne(r){
@@ -411,13 +487,23 @@ $('#roster').onclick=e=>{let b=e.target.closest('[data-student]');if(b){if(st.mo
 $('#absentBtn').onclick=()=>{if(st.student&&confirm('¿Registrar ausente?'))commit(st.student,'absent',[],null,'manual',statusFor(st.student)!=='pending')};
 $('#norespBtn').onclick=()=>{if(st.student&&confirm('¿Registrar sin respuesta?'))commit(st.student,'noresponse',[],null,'manual',statusFor(st.student)!=='pending')};
 $('#manualButton').onclick=()=>{if(st.student)review(st.student,{rows:Array.from({length:st.packet.count},()=>({value:null,state:'blank'})),rating:{value:null},answers:[],doubt:false},statusFor(st.student)!=='pending')};
-$('#saveReview').onclick=()=>{const p=st.review;if(!p)return;const ans=[...document.querySelectorAll('[data-q]')].map(el=>el.value===''?null:Number(el.value)),r=$('#reviewRating')?.value;commit(p.student,'ok',ans,r==null||r===''?null:Number(r),st.stream?(st.mode==='qr'?'qr':'camera'):'manual',p.prev)};
-$('#cancelReview').onclick=()=>{st.review=null;$('#review').hidden=true;st.blocked=!!st.stream;resetReading();alertMsg('Retira o corrige la hoja antes de continuar.','warn')};
+$('#saveReview').onclick=()=>{const p=st.review;if(!p)return;const fields=[...document.querySelectorAll('[data-q]')],r=$('#reviewRating')?.value;if(fields.some(el=>el.value==='?')||r==='?'){alertMsg('Selecciona una alternativa u omisión para cada marca dudosa.','warn');return;}const ans=fields.map(el=>el.value===''?null:Number(el.value));commit(p.student,'ok',ans,r==null||r===''?null:Number(r),st.stream?(st.mode==='qr'?'qr':'camera'):'manual',p.prev)};
+$('#retryRead').onclick=()=>{st.review=null;$('#review').hidden=true;st.blocked=false;resetReading();cameraVisual();alertMsg('Acerca y estabiliza la misma hoja.','info');};
+$('#cancelReview').onclick=()=>{st.review=null;st.lastVisual=null;$('#review').hidden=true;st.blocked=!!st.stream;resetReading();cameraVisual();alertMsg('Retira o corrige la hoja antes de continuar.','warn')};
 $('#export').onclick=exportResults;
-$('#reset').onclick=()=>{if(st.records.size&&!confirm('¿Salir? Exporta antes los cambios no guardados en AulaCheck.'))return;stopCamera();clearTimeout(st.queueTimer);st.generation++;st.queueBusy=false;st.packet=null;st.bridgeInit=null;st.records.clear();form.hidden=false;main.hidden=true;};
+$('#reset').onclick=()=>{if(st.records.size&&!confirm('¿Salir? Exporta antes los cambios no guardados en AulaCheck.'))return;stopCamera();clearTimeout(st.queueTimer);st.generation++;st.queueBusy=false;st.packet=null;st.bridgeInit=null;st.lastVisual=null;st.records.clear();form.hidden=false;main.hidden=true;};
 window.addEventListener('beforeunload',e=>{if(st.records.size){e.preventDefault();e.returnValue='';}});
 window.addEventListener('pagehide',()=>{st.stream?.getTracks().forEach(t=>t.stop())});
 try{
- const hash=location.hash;if(hash.startsWith('#bridge=')){const data=JSON.parse(decodeURIComponent(hash.slice(8)));history.replaceState(null,'',location.pathname+location.search);st.bridgeInit=data;if(!bridgeAllowed(data))throw Error('El navegador no permite conectar las pestañas. Descarga y abre la sesión JSON.');$('#loaderError').textContent='Conectando con AulaCheck…';window.opener.postMessage({kind:'aulacheck-hello',bridgeKey:data.bridgeKey,session:data.session},data.openerOrigin);setTimeout(()=>{if(!st.packet)$('#loaderError').textContent='Sin respuesta del portal. Descarga y abre la sesión JSON.'},3500);}
+ const hash=location.hash;if(hash.startsWith('#acj=')){
+  const m=hash.match(/^#acj=([A-Za-z0-9_-]{4,200})\.([a-f0-9]{64})$/);
+  history.replaceState(null,'',location.pathname+location.search);
+  if(!m)throw Error('QR inválido. Genera uno nuevo en AulaCheck.');
+  $('#loaderError').textContent='Cargando evaluación y nómina…';
+  jsonpSync('https://script.google.com/macros/s/'+m[1]+'/exec',{ac_sync:'join',token:m[2]},18000).then(reply=>{
+    if(reply?.state!=='ready'||!reply.packet)throw Error('El QR venció, ya se utilizó o la sesión está cerrada. Genera otro QR en el portal.');
+    install(reply.packet);
+  }).catch(e=>{$('#loaderError').textContent='No se pudo abrir el escáner. '+e.message;});
+ }else if(hash.startsWith('#bridge=')){const data=JSON.parse(decodeURIComponent(hash.slice(8)));history.replaceState(null,'',location.pathname+location.search);st.bridgeInit=data;if(!bridgeAllowed(data))throw Error('El navegador no permite conectar las pestañas. Descarga y abre la sesión JSON.');$('#loaderError').textContent='Conectando con AulaCheck…';window.opener.postMessage({kind:'aulacheck-hello',bridgeKey:data.bridgeKey,session:data.session},data.openerOrigin);setTimeout(()=>{if(!st.packet)$('#loaderError').textContent='Sin respuesta del portal. Descarga y abre la sesión JSON.'},3500);}
 }catch(e){$('#loaderError').textContent='No se pudo abrir la sesión: '+e.message;}
 </script></body></html>
