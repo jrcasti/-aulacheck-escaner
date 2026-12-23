@@ -3,14 +3,19 @@
 @media(max-width:850px){.shell{display:block}.side{display:none}.mobilebar{display:flex;position:sticky;top:0;z-index:4;align-items:center;justify-content:space-between;padding:10px 13px;background:var(--nav);color:white;gap:12px}.mobilebar select{max-width:200px;min-width:130px;padding:7px;min-height:36px}.mobilebar strong{font-size:17px}.main{padding:18px 12px 40px}.grid.cols4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.cols3{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:14px}.topbar{align-items:start}.topbar button{flex-shrink:0}.metric strong{font-size:25px}}
 @media(max-width:550px){.grid:not(.cols4):not(.cols3){grid-template-columns:1fr}.question .opts{grid-template-columns:1fr}.projector .options{grid-template-columns:1fr}.projector{justify-content:flex-start}.metric{padding:12px}.metric strong{font-size:24px}}
 @media print{@page{size:A4;margin:8mm}body{background:white!important}.shell,.mobilebar,.toast,.modal-backdrop,#app,#projector{display:none!important}.printarea{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2mm;row-gap:1mm;align-content:start}.printcard{break-inside:avoid;border:1px dashed #999;padding:1mm}.printcard svg{width:100%;height:auto}.printarea.single{grid-template-columns:1fr}.printarea.single .printcard{width:85%;margin:0 auto}}
+.qr-box{display:flex;justify-content:center;margin:16px auto;background:white;padding:8px;width:fit-content;border:1px solid #dbe8eb;border-radius:12px}
+details.panel summary{font-weight:700;cursor:pointer}
 [hidden]{display:none!important}.scanner-wrap{max-width:720px;margin:0 auto;padding:14px 12px 48px}.scanner-brand{display:flex;align-items:center;gap:10px;margin-bottom:13px}.scanner-brand .logo{font-size:22px}.scanner-brand h1{font-size:23px;margin:0}.scanner-brand p{font-size:12px;margin:0}.camera-box{background:#102a3c;border-radius:15px;padding:13px;color:#fff;position:relative}.camera-box h2{font-size:21px;margin-bottom:5px;color:white}.camera-box .muted{color:#c2d4dd}.viewport{position:relative;aspect-ratio:4/3;background:#0b1b28;border-radius:10px;overflow:hidden;display:grid;place-items:center;margin:12px 0}.viewport video{width:100%;height:100%;object-fit:contain;display:block}.camera-placeholder{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:8px;color:#b6cbd7;padding:20px}.guide{position:absolute;inset:12%;pointer-events:none;border:2px dashed #52dac6;border-radius:12px;box-shadow:0 0 0 30px #0c1d3040}.guide:before,.guide:after{content:'';position:absolute;width:22px;height:22px;border-top:4px solid #52dac6}.guide:before{left:-3px;top:-3px;border-left:4px solid #52dac6}.guide:after{right:-3px;top:-3px;border-right:4px solid #52dac6}.camera-box .row button{flex:1}.message{padding:12px;background:#21485b;color:#e0f3f4;border-radius:9px;font-weight:650;min-height:48px;margin-top:10px}.message[data-kind=good]{background:#146448;color:#fff}.message[data-kind=warn]{background:#795322;color:#fff3dc}.message[data-kind=error]{background:#853631;color:#fff}.person{display:flex;align-items:center;gap:12px;width:100%;color:var(--ink);background:white;border:1px solid #e0e8ec;padding:11px;text-align:left;min-height:56px}.person:hover{background:#eef6f6}.person.selected{border:2px solid var(--primary);background:#e7f5f4}.person-number{font-size:13px;color:#597385;width:24px}.person-name{flex:1;font-weight:650;line-height:1.2}.person-name small{display:block;font-size:11px;color:#657988;margin-top:5px}.status{color:#8194a0;font-size:21px}.status.green{color:#168455}.roster{display:grid;gap:7px;max-height:400px;overflow:auto;margin-top:10px}.scanner-wrap .metric{padding:10px}.scanner-wrap .metric strong{font-size:23px}.review{background:#fff7e9;border:1px solid #dcb771;border-radius:12px;padding:13px;margin-top:12px}.review .grid label{font-size:13px}.review .grid select{margin-top:5px}.review .row{margin-top:12px}.scanner-wrap .panel{margin-bottom:12px;padding:14px}.scanner-footer{position:sticky;bottom:0;padding:11px;background:#fff;border:1px solid var(--line);border-radius:12px;z-index:5;box-shadow:0 -4px 14px #17314b15}.scanner-footer .row button{flex:1}
+.last-read{font-size:16px;line-height:1.5;font-weight:700;color:#d4f5e9;padding:8px 0}
+.camera-box #quickStudent{color:#17314b;background:#fff}
+.camera-box .field{margin:8px 0}
 </style></head><body><div class="scanner-wrap">
- <header class="scanner-brand"><span class="logo">▣</span><div><h1>AulaCheck</h1><p class="muted">Escáner continuo · cámara en tiempo real · v0.1.1</p></div></header>
+ <header class="scanner-brand"><span class="logo">▣</span><div><h1>AulaCheck</h1><p class="muted">Escáner continuo · cámara en tiempo real · v0.2.0</p></div></header>
  <section class="panel" id="loader"><h2>Abrir sesión</h2><p>Desde AulaCheck, prepara el escáner de una sesión o carga el archivo de sesión JSON.</p><input id="loadFile" type="file" accept=".json,application/json"><p id="loaderError" class="bad"></p><div class="info">La cámara analiza las marcas en memoria. No se guardan ni se envían fotografías ni video.</div></section>
  <main id="scanner" hidden>
   <section class="panel"><p class="eyebrow" id="course"></p><h2 id="title"></h2><p class="muted smalltext" id="count"></p><div class="grid cols3"><div class="metric"><span class="smalltext">Registrados</span><strong id="done">0</strong></div><div class="metric"><span class="smalltext">Pendientes</span><strong id="pending">0</strong></div><div class="metric"><span class="smalltext">Ausentes</span><strong id="absent">0</strong></div></div><div class="bar" style="margin-bottom:0"><div id="progress"></div></div></section>
-  <section class="panel"><div class="grid"><div class="field"><label for="mode">Identificación de estudiantes</label><select id="mode"><option value="manual">Seleccionar nombre</option><option value="sequential">Avance automático</option><option value="qr">QR individual (si compatible)</option></select></div><div class="field"><label class="check"><input type="checkbox" id="auto" checked>Guardado automático si lectura clara</label><p class="muted smalltext">Las marcas dudosas, omisiones y reemplazos requieren revisión.</p></div></div></section>
-  <section class="camera-box"><p class="muted smalltext">Escaneando a</p><h2 id="activeStudent">Selecciona estudiante</h2><p class="muted smalltext" id="targetHelp"></p><div class="viewport"><video id="video" autoplay muted playsinline></video><div class="camera-placeholder" id="cameraPlaceholder"><strong>Cámara apagada</strong><span>Inicia la cámara trasera para leer las respuestas.</span></div><div class="guide"></div></div><canvas id="frame" hidden></canvas><div class="row"><button id="start">Activar cámara</button><button id="stop" class="secondary" hidden>Detener cámara</button></div><div class="message" id="message" role="status" aria-live="polite"></div><div id="review" class="review" hidden><h3 id="reviewTitle" style="color:#17314b"></h3><p id="reviewNote" class="smalltext" style="color:#765018"></p><div class="grid cols3" id="reviewAnswers"></div><div class="row"><button id="saveReview">Confirmar y guardar</button><button id="cancelReview" class="secondary">Cancelar</button></div></div></section>
+  <section class="panel"><div class="grid"><div class="field"><label for="mode">Identificación de estudiantes</label><select id="mode"><option value="manual">Seleccionar nombre</option><option value="sequential">Avance automático</option><option value="qr">QR individual (si compatible)</option></select></div><div class="field"><label for="sensitivity">Tipo de marca</label><select id="sensitivity"><option value="grafito">Lápiz grafito / X (recomendado)</option><option value="tinta">Tinta / plumón</option><option value="alta">Alta sensibilidad (marcas muy claras)</option></select></div><div class="field"><label class="check"><input type="checkbox" id="auto" checked>Guardado automático si lectura clara</label><p class="muted smalltext">Las marcas dudosas, omisiones y reemplazos requieren revisión.</p></div></div></section>
+  <section class="camera-box"><p class="muted smalltext">Escaneando a</p><h2 id="activeStudent">Selecciona estudiante</h2><p class="muted smalltext" id="targetHelp"></p><div class="field"><label for="quickStudent" style="color:white">Estudiante</label><select id="quickStudent"></select></div><div class="row"><button class="secondary small" id="nextPending">Siguiente pendiente</button></div><div class="viewport"><video id="video" autoplay muted playsinline></video><div class="camera-placeholder" id="cameraPlaceholder"><strong>Cámara apagada</strong><span>Inicia la cámara trasera para leer las respuestas.</span></div><div class="guide"></div></div><canvas id="frame" hidden></canvas><div class="row"><button id="start">Activar cámara</button><button id="stop" class="secondary" hidden>Detener cámara</button></div><div class="message" id="message" role="status" aria-live="polite"></div><div id="lastRead" class="last-read" aria-live="polite"></div><div id="review" class="review" hidden><h3 id="reviewTitle" style="color:#17314b"></h3><p id="reviewNote" class="smalltext" style="color:#765018"></p><div class="grid cols3" id="reviewAnswers"></div><div class="row"><button id="saveReview">Confirmar y guardar</button><button id="cancelReview" class="secondary">Cancelar</button></div></div></section>
   <section class="panel" style="margin-top:12px"><div class="between"><h2>Nómina del curso</h2><label class="check"><input type="checkbox" id="pendingOnly">Solo pendientes</label></div><input id="search" placeholder="Buscar por nombre o número"><div id="roster" class="roster"></div><div class="row" style="margin-top:12px"><button class="secondary small" id="manualButton">Ingreso manual</button><button class="secondary small" id="absentBtn">Ausente</button><button class="secondary small" id="norespBtn">Sin respuesta</button></div></section>
   <section class="panel"><h2>Sincronización</h2><label class="check"><input id="sync" type="checkbox">Sincronizar automáticamente con AulaCheck</label><p id="syncState" class="muted smalltext">Preparando la conexión directa al servidor…</p><button id="retrySync" type="button" class="secondary small">Reintentar pendientes</button><p class="smalltext">Antes de salir, exporta las respuestas y verifica que fueron registradas en la plataforma. No incluye imágenes ni nombres.</p></section>
   <footer class="scanner-footer"><p class="muted smalltext" id="localCount"></p><div class="row"><button id="export">Exportar respuestas JSON</button><button id="reset" class="secondary">Salir</button></div></footer>
@@ -25,34 +30,39 @@ const AC = (() => {
     return {W,H,rows,markers:[[28,28],[W-28,28],[W-28,H-28],[28,H-28]],orientation:[66,28],bubble:(i,j)=>[187+j*109,150+i*53],selfY:150+rows*53+20,self};
   }
   function qrMatrix(value){
-    // QR Model 2, version 2-L, byte mode, mask 0; 34 data + 10 RS codewords.
-    const bytes=Array.from(new TextEncoder().encode(value));if(bytes.length>32)throw Error('QR demasiado largo.');
+    // QR Model 2 L, byte mode, mask 0. V2 for student IDs; V10 for portal links.
+    const bytes=Array.from(new TextEncoder().encode(value)),version=bytes.length<=32?2:10;
+    if(bytes.length>271)throw Error('QR demasiado largo.');
+    const lens=version===2?[34]:[68,68,69,69],ecc=version===2?10:18,cap=lens.reduce((a,b)=>a+b,0);
     const bits=[],add=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>>i)&1)};
-    add(4,4);add(bytes.length,8);bytes.forEach(b=>add(b,8));add(0,Math.min(4,272-bits.length));while(bits.length%8)bits.push(0);
+    add(4,4);add(bytes.length,version===2?8:16);bytes.forEach(b=>add(b,8));add(0,Math.min(4,cap*8-bits.length));while(bits.length%8)bits.push(0);
     const data=[];for(let i=0;i<bits.length;i+=8)data.push(bits.slice(i,i+8).reduce((a,b)=>a*2+b,0));
-    for(let i=0;data.length<34;i++)data.push(i%2?0x11:0xec);
+    for(let i=0;data.length<cap;i++)data.push(i%2?0x11:0xec);
     const mul=(a,b)=>{let z=0;while(b){if(b&1)z^=a;b>>=1;a=(a<<1)^((a&128)?0x11d:0)}return z;};
-    let gen=[1],root=1;for(let i=0;i<10;i++){let next=Array(gen.length+1).fill(0);gen.forEach((v,j)=>{next[j]^=v;next[j+1]^=mul(v,root)});gen=next;root=mul(root,2)}
-    const rem=data.concat(Array(10).fill(0));for(let i=0;i<34;i++){const factor=rem[i];for(let j=0;j<gen.length;j++)rem[i+j]^=mul(gen[j],factor)}
-    const code=data.concat(rem.slice(34)),N=25,m=Array.from({length:N},()=>Array(N).fill(null));
+    let gen=[1],root=1;for(let i=0;i<ecc;i++){let next=Array(gen.length+1).fill(0);gen.forEach((v,j)=>{next[j]^=v;next[j+1]^=mul(v,root)});gen=next;root=mul(root,2)}
+    let offset=0;const blocks=lens.map(len=>{const d=data.slice(offset,offset+len);offset+=len;const rem=d.concat(Array(ecc).fill(0));for(let i=0;i<len;i++){const factor=rem[i];for(let j=0;j<gen.length;j++)rem[i+j]^=mul(gen[j],factor)}return {d,e:rem.slice(len)};});
+    const code=[];for(let i=0;i<Math.max(...lens);i++)blocks.forEach(b=>{if(i<b.d.length)code.push(b.d[i])});for(let i=0;i<ecc;i++)blocks.forEach(b=>code.push(b.e[i]));
+    const N=17+4*version,m=Array.from({length:N},()=>Array(N).fill(null));
     const set=(x,y,b)=>{if(x>=0&&x<N&&y>=0&&y<N)m[y][x]=!!b;};
     const finder=(cx,cy)=>{for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++){const d=Math.max(Math.abs(x),Math.abs(y));set(cx+x,cy+y,d!==2&&d!==4)}};
     finder(3,3);finder(N-4,3);finder(3,N-4);
-    for(let i=8;i<N-8;i++){set(i,6,i%2===0);set(6,i,i%2===0)}
-    for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++)set(18+x,18+y,Math.max(Math.abs(x),Math.abs(y))!==1);
+    const align=version===2?[6,18]:[6,28,50];
+    for(const cy of align)for(const cx of align){if(m[cy][cx]!==null)continue;for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++)set(cx+x,cy+y,Math.max(Math.abs(x),Math.abs(y))!==1);}
+    for(let i=8;i<N-8;i++){if(m[6][i]===null)set(i,6,i%2===0);if(m[i][6]===null)set(6,i,i%2===0)}
+    if(version>=7){let rem=version<<12;for(let i=17;i>=12;i--)if((rem>>i)&1)rem^=0x1f25<<(i-12);const v=(version<<12)|rem;for(let i=0;i<18;i++){const x=N-11+i%3,y=Math.floor(i/3);set(x,y,(v>>i)&1);set(y,x,(v>>i)&1);}}
     const f=0x77c4,fb=i=>(f>>i)&1;
     for(let i=0;i<=5;i++)set(8,i,fb(i));set(8,7,fb(6));set(8,8,fb(7));set(7,8,fb(8));for(let i=9;i<15;i++)set(14-i,8,fb(i));
     for(let i=0;i<8;i++)set(N-1-i,8,fb(i));for(let i=8;i<15;i++)set(8,N-15+i,fb(i));set(8,N-8,true);
     let k=0;for(let right=N-1;right>=1;right-=2){if(right===6)right=5;for(let vert=0;vert<N;vert++){let y=((right+1)&2)===0?N-1-vert:vert;for(let j=0;j<2;j++){let x=right-j;if(m[y][x]!==null)continue;let b=k<code.length*8?((code[k>>3]>>>(7-(k&7)))&1):0;k++;m[y][x]=!!(b^((x+y)%2===0?1:0));}}}
     return m;
   }
-  function qrSvg(value,x,y,size){const m=qrMatrix(value),u=size/33;let path='';m.forEach((row,j)=>row.forEach((v,i)=>{if(v)path+='M'+(x+(i+4)*u)+' '+(y+(j+4)*u)+'h'+u+'v'+u+'h-'+u+'z';}));return '<rect x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'" fill="white"/><path d="'+path+'" fill="black"/>';}
+  function qrSvg(value,x,y,size){const m=qrMatrix(value),u=size/(m.length+8);let path='';m.forEach((row,j)=>row.forEach((v,i)=>{if(v)path+='M'+(x+(i+4)*u)+' '+(y+(j+4)*u)+'h'+u+'v'+u+'h-'+u+'z';}));return '<rect x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'" fill="white"/><path d="'+path+'" fill="black"/>';}
   function ticketSVG(n,self=false,student=null,marks=null){
     const l=layout(n,self),{W,H}=l;let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" style="display:block;width:100%;height:auto"><rect width="'+W+'" height="'+H+'" fill="white"/>';
     l.markers.forEach(([x,y])=>s+='<rect x="'+(x-11)+'" y="'+(y-11)+'" width="22" height="22" fill="black"/>');
-    s+='<circle cx="66" cy="28" r="6" fill="black"/><g font-family="Arial,sans-serif" fill="black"><text x="90" y="35" font-size="21" font-weight="bold">AulaCheck · Ticket de salida</text><text x="46" y="66" font-size="15">'+(student?esc(String(student.number)+'. '+student.name).slice(0,62):'Nombre: ___________________________________')+'</text><text x="46" y="87" font-size="12">Rellena completamente un círculo por pregunta.</text>';
-    if(student&&student.qr)s+=qrSvg('AC:'+student.qr,482,43,77);
-    for(let j=0;j<4;j++){const[x]=l.bubble(0,j);s+='<text x="'+x+'" y="133" text-anchor="middle" font-size="18" font-weight="bold">'+ABC[j]+'</text>';}
+    s+='<circle cx="66" cy="28" r="6" fill="black"/><g font-family="Arial,sans-serif" fill="black"><text x="90" y="35" font-size="21" font-weight="bold">AulaCheck · Ticket de salida</text><text x="46" y="58" font-size="14">'+(student?esc((String(student.number)+'. '+student.name).slice(0,46)):'Nombre: _____________________________________')+'</text><text x="46" y="79" font-size="13">Curso: __________________     Fecha: ____ / ____ / ______</text><text x="46" y="101" font-size="11">Marca una X o rellena el círculo. Solo una alternativa por pregunta.</text>';
+    if(student&&student.qr)s+=qrSvg('AC:'+student.qr,493,39,68);
+    for(let j=0;j<4;j++){const[x]=l.bubble(0,j);s+='<text x="'+x+'" y="122" text-anchor="middle" font-size="17" font-weight="bold">'+ABC[j]+'</text>';}
     for(let i=0;i<l.rows;i++){
       const[,y]=l.bubble(i,0);s+='<text x="74" y="'+(y+6)+'" font-size="19" font-weight="bold">'+(i+1)+'.</text>';
       for(let j=0;j<4;j++){const[x]=l.bubble(i,j);s+='<circle cx="'+x+'" cy="'+y+'" r="17" stroke="black" stroke-width="2.7" fill="'+(marks&&marks[i]===j?'black':'white')+'"/>';}
@@ -64,7 +74,7 @@ const AC = (() => {
     for(let i=0;i<b.length;i++){let k=i;for(let j=i+1;j<b.length;j++)if(Math.abs(a[j][i])>Math.abs(a[k][i]))k=j;if(Math.abs(a[k][i])<1e-9)return null;[a[i],a[k]]=[a[k],a[i]];[b[i],b[k]]=[b[k],b[i]];let d=a[i][i];for(let j=i;j<b.length;j++)a[i][j]/=d;b[i]/=d;for(let r=0;r<b.length;r++){if(r===i)continue;let f=a[r][i];for(let j=i;j<b.length;j++)a[r][j]-=f*a[i][j];b[r]-=f*b[i];}}return b;
   }
   function homography(src,dst){const a=[],b=[];for(let i=0;i<4;i++){let[x,y]=src[i],[X,Y]=dst[i];a.push([x,y,1,0,0,0,-x*X,-y*X]);b.push(X);a.push([0,0,0,x,y,1,-x*Y,-y*Y]);b.push(Y);}const h=solve(a,b);return h?(x,y)=>{const d=h[6]*x+h[7]*y+1;return [(h[0]*x+h[1]*y+h[2])/d,(h[3]*x+h[4]*y+h[5])/d]}:null;}
-  function scan(img,n,self=false){
+  function scan(img,n,self=false,sensitivity="grafito"){
     const {width:w,height:h,data}=img,l=layout(n,self),gray=new Uint8Array(w*h);let hist=new Uint32Array(256);
     for(let i=0,j=0;i<data.length;i+=4,j++){const g=(data[i]*77+data[i+1]*150+data[i+2]*29)>>8;gray[j]=g;hist[g]++;}
     let acc=0,lo=0,hi=255;for(let i=0;i<256;i++){acc+=hist[i];if(acc>=gray.length*.005){lo=i;break}}acc=0;for(let i=255;i>=0;i--){acc+=hist[i];if(acc>=gray.length*.10){hi=i;break}}
@@ -100,11 +110,40 @@ const AC = (() => {
     }
     if(!best)return {ok:false,reason:'Alinea la hoja completa, derecha y sin sombras'};
     const {map,dark,light}=best,cut=dark+(light-dark)*.48;
-    function ink(x,y,r){let count=0,total=0;for(let dy=-r;dy<=r;dy+=2)for(let dx=-r;dx<=r;dx+=2)if(dx*dx+dy*dy<=r*r){let v=at(...map(x+dx,y+dy));if(v!==null){total++;if(v<cut)count++;}}return total?count/total:0;}
-    function classify(values){const order=values.map((v,i)=>({v,i})).sort((a,b)=>b.v-a.v);
-      if(order[0].v<.12)return {state:'blank',value:null,values};
-      if(order[0].v>.58&&order[1].v<.20)return {state:'ok',value:order[0].i,values};
-      return {state:'doubt',value:null,values};}
+    // Local contrast against paper, not a global black/white cutoff.
+    // Measure interior coverage and coherent crossing strokes independently.
+    const setting=({tinta:{abs:26,rel:.16},grafito:{abs:14,rel:.085},alta:{abs:9,rel:.055}})[sensitivity]||{abs:14,rel:.085};
+    function ink(x,y,r){
+      const outer=r===11?22:18, samples=[];
+      for(let a=0;a<24;a++){let t=a*Math.PI/12;for(let dr of [0,3]){const v=at(...map(x+Math.cos(t)*(outer+dr),y+Math.sin(t)*(outer+dr)));if(v!==null)samples.push(v);}}
+      samples.sort((a,b)=>a-b);const paper=samples[Math.floor(samples.length*.65)]??light;
+      const threshold=Math.max(setting.abs,(paper-dark)*setting.rel);
+      const darkness=(dx,dy)=>Math.max(0,paper-(at(...map(x+dx,y+dy))??paper));
+      let total=0,count=0,eff=0,center=0,centerN=0;
+      for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++)if(dx*dx+dy*dy<=r*r){let d=darkness(dx,dy);total++;if(d>=threshold)count++;eff+=Math.min(1,d/(threshold*2));if(dx*dx+dy*dy<=r*r*.22){centerN++;if(d>=threshold)center++;}}
+      const coverage=count/total,weighted=eff/total,central=center/centerN;
+      let cross=0,arms=0;
+      // Four arms must reach outward from the center, permitting a hand-drawn X.
+      for(let angle=0;angle<Math.PI/2;angle+=Math.PI/18){
+        let scores=[];
+        for(let j=0;j<4;j++){let t=angle+j*Math.PI/2,c=Math.cos(t),s=Math.sin(t),hit=0,k=0;
+          for(let d=r*.35;d<=r*.86;d+=1.2){let v=0;for(let off of [-1.6,0,1.6])v=Math.max(v,darkness(c*d-s*off,s*d+c*off));hit+=v>=threshold?1:0;k++;}
+          scores.push(hit/k);
+        }
+        const score=Math.min(...scores);if(score>cross){cross=score;arms=scores.reduce((a,b)=>a+b,0)/4;}
+      }
+      // Dark/graphite fill, partial centered shading, or two crossing strokes.
+      const strong=(coverage>=.48&&weighted>=.21)||(coverage>=.24&&central>=.46&&weighted>=.16)||(coverage>=.095&&central>=.16&&cross>=.59&&arms>=.73&&weighted>=.075);
+      const trace=coverage>=.055&&weighted>=.045;
+      return {coverage,weighted,central,cross,strong,trace};
+    }
+    function classify(marks){
+      const order=marks.map((m,i)=>({...m,i})).sort((a,b)=>b.weighted-a.weighted);
+      const strong=order.filter(m=>m.strong),values=marks.map(m=>Math.round(m.coverage*100)/100);
+      if(strong.length===1&&order.filter(m=>m.i!==strong[0].i).every(m=>!m.trace))return {state:'ok',value:strong[0].i,values};
+      if(!order.some(m=>m.trace))return {state:'blank',value:null,values};
+      return {state:'doubt',value:null,values};
+    }
     const rows=Array.from({length:l.rows},(_,i)=>classify([0,1,2,3].map(j=>ink(...l.bubble(i,j),11))));
     // The printed circle outline should be visible independently of marks; verifies template grid.
     let rings=0,totalRings=0;
@@ -114,12 +153,12 @@ const AC = (() => {
     const extra=rows.slice(n).some(r=>r.state!=='blank');
     return {ok:true,rows:rows.slice(0,n),answers:rows.slice(0,n).map(r=>r.value),rating,extra,doubt:rows.slice(0,n).some(r=>r.state==='doubt')||rating?.state==='doubt'||extra,points:best.points.map(p=>[p.x,p.y])};
   }
-  return {ABC,esc,layout,ticketSVG,qrMatrix,scan};
+  return {ABC,esc,layout,ticketSVG,qrMatrix,qrSvg,scan};
 })();
 if(typeof module!=='undefined')module.exports=AC;
 
 const $=s=>document.querySelector(s),ABC=AC.ABC,esc=AC.esc;
-const st={packet:null,bridgeInit:null,records:new Map(),existing:new Map(),student:null,mode:'manual',auto:true,sync:false,bridgeReady:false,stream:null,detector:null,loop:false,reading:false,candidate:null,stable:0,lastSig:'',blocked:false,clearFrames:0,review:null,send:new Map(),audio:null,generation:0,queueBusy:false,queueTimer:null,retryMs:1500,syncInfo:'',fatal:false};
+const st={packet:null,bridgeInit:null,records:new Map(),existing:new Map(),student:null,mode:'manual',sensitivity:'grafito',auto:true,sync:false,bridgeReady:false,stream:null,detector:null,loop:false,reading:false,candidate:null,stable:0,lastSig:'',blocked:false,clearFrames:0,review:null,send:new Map(),audio:null,generation:0,queueBusy:false,queueTimer:null,retryMs:1500,syncInfo:'',fatal:false};
 const form=$('#loader'), main=$('#scanner'), vid=$('#video'), canvas=$('#frame'), ctx=canvas.getContext('2d',{willReadFrequently:true}), message=$('#message');
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
 const statusLabel={ok:'Registrado',absent:'Ausente',noresponse:'Sin respuesta',pending:'Pendiente'};
@@ -131,7 +170,7 @@ function parsePacket(p){
 }
 function install(p,connected=false){
  stopCamera();clearTimeout(st.queueTimer);st.generation++;st.queueBusy=false;st.retryMs=1500;st.fatal=false;st.syncInfo='';st.packet=parsePacket(p);st.records.clear();st.existing=new Map((p.already||[]).map(x=>[x.student,x.status]));st.send.clear();st.student=p.roster.find(x=>!st.existing.has(x.id))?.id||p.roster[0].id;
- st.blocked=false;st.review=null;st.candidate=null;st.stable=0;form.hidden=true;main.hidden=false;
+ st.blocked=false;st.review=null;st.candidate=null;st.stable=0;$('#lastRead').textContent='';form.hidden=true;main.hidden=false;
  $('#course').textContent=p.course;$('#title').textContent=p.title;$('#count').textContent=p.count+' preguntas'+(p.selfAssessment?' · autoevaluación':'');
  st.bridgeReady=connected;$('#sync').checked=true;st.sync=true;if(directAllowed())testGateway();else if(!connected)connectBridge();
  renderRoster();renderTarget();renderProgress();alertMsg('Selecciona un estudiante e inicia la cámara.','info');
@@ -140,6 +179,7 @@ function nextStudent(){const p=st.packet;const start=p.roster.findIndex(r=>r.id=
 function statusFor(id){return st.records.get(id)?.status||st.existing.get(id)||'pending'}
 function renderRoster(){
  const list=st.packet.roster,search=$('#search').value.toLowerCase(),only=$('#pendingOnly').checked;
+ $('#quickStudent').innerHTML='<option value="">Seleccionar estudiante</option>'+list.map(r=>'<option value="'+esc(r.id)+'" '+(r.id===st.student?'selected':'')+'>'+esc(r.number+'. '+r.name+' · '+(statusLabel[statusFor(r.id)]||'Pendiente'))+'</option>').join('');
  $('#roster').innerHTML=list.filter(r=>(r.name+' '+r.number).toLowerCase().includes(search)&&(!only||statusFor(r.id)==='pending')).map(r=>'<button class="person '+(st.student===r.id?'selected':'')+'" data-student="'+esc(r.id)+'"><span class="person-number">'+esc(r.number)+'</span><span class="person-name">'+esc(r.name)+'<small>'+esc(statusLabel[statusFor(r.id)]||'Pendiente')+'</small></span><span class="status '+(statusFor(r.id)==='ok'?'green':'')+'">'+(statusFor(r.id)==='ok'?'✓':statusFor(r.id)==='absent'?'A':statusFor(r.id)==='noresponse'?'—':st.student===r.id?'◎':'○')+'</span></button>').join('')||'<p class="muted">No hay estudiantes que coincidan.</p>';
 }
 function renderProgress(){
@@ -148,7 +188,7 @@ function renderProgress(){
 }
 function renderTarget(){
  const r=st.packet.roster.find(x=>x.id===st.student);$('#activeStudent').textContent=st.mode==='qr'?'Identificación por QR':r?r.number+'. '+r.name:'Nómina completada';$('#targetHelp').textContent=st.mode==='qr'?'Se requiere un QR AC válido en la misma hoja.':r&&statusFor(r.id)!=='pending'?'Registro previo: se pedirá confirmar el reemplazo.':'Verifica que el nombre coincida con la hoja.';
- $('#absentBtn').disabled=!r||st.mode==='qr';$('#norespBtn').disabled=!r||st.mode==='qr';$('#manualButton').disabled=!r||st.mode==='qr';
+ $('#quickStudent').disabled=st.mode==='qr';$('#nextPending').disabled=st.mode==='qr';$('#absentBtn').disabled=!r||st.mode==='qr';$('#norespBtn').disabled=!r||st.mode==='qr';$('#manualButton').disabled=!r||st.mode==='qr';
 }
 function selectStudent(id){st.student=id;st.stable=0;st.lastSig='';st.review=null;$('#review').hidden=true;renderRoster();renderTarget();if(st.blocked)alertMsg('Retira el ticket anterior antes de leer el siguiente.','warn');else alertMsg('Acerca el ticket de '+st.packet.roster.find(r=>r.id===id).name+'.','info');}
 function playTone(){try{if(!st.audio)return;let osc=st.audio.createOscillator(),g=st.audio.createGain();osc.frequency.value=880;g.gain.setValueAtTime(.1,st.audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,st.audio.currentTime+.16);osc.connect(g);g.connect(st.audio.destination);osc.start();osc.stop(st.audio.currentTime+.18)}catch(e){}try{navigator.vibrate?.(80)}catch(e){}}
@@ -172,7 +212,7 @@ async function loop(){
  if(vid.readyState>=2&&vid.videoWidth&&vid.videoHeight){
   const scale=Math.min(1,900/Math.max(vid.videoWidth,vid.videoHeight));canvas.width=Math.round(vid.videoWidth*scale);canvas.height=Math.round(vid.videoHeight*scale);ctx.drawImage(vid,0,0,canvas.width,canvas.height);
   const image=ctx.getImageData(0,0,canvas.width,canvas.height); // RAM only; discarded on next frame.
-  let r=AC.scan(image,st.packet.count,st.packet.selfAssessment);
+  let r=AC.scan(image,st.packet.count,st.packet.selfAssessment,st.sensitivity);
   if(st.blocked){if(!r.ok){st.clearFrames++;if(st.clearFrames>=3){st.blocked=false;st.clearFrames=0;resetReading();alertMsg('Listo para el siguiente ticket.','info')}}else st.clearFrames=0;}
   else if(st.review){/* Operator is reviewing; no auto writes. */}
   else if(!r.ok){resetReading();alertMsg(r.reason,'info');}
@@ -185,7 +225,7 @@ async function loop(){
     if(student){
       const sig=JSON.stringify([student,r.answers,r.rows.map(x=>x.state),r.rating?.state,r.rating?.value,r.extra]);
       if(sig===st.lastSig)st.stable++;else{st.lastSig=sig;st.stable=1;}
-      if(st.stable>=2){
+      if(st.stable>=3){
        resetReading();
        const prev=statusFor(student)!=='pending';
        if(r.doubt||r.answers.includes(null)||r.rating?.state==='blank'||prev||!st.auto){review(student,r,prev);}
@@ -208,6 +248,7 @@ function commit(student,status,answers=[],selfAssessment=null,method='manual',re
  if(statusFor(student)!=='pending'&&!replace){alertMsg('Ya existe un registro. Confirma antes de reemplazarlo.','warn');return;}
  const r={student,status,answers,selfAssessment,method,replace,op:uuid()};
  st.records.set(student,r);st.review=null;$('#review').hidden=true;resetReading();st.blocked=!!st.stream;st.clearFrames=0;
+ $('#lastRead').textContent=status==='ok'?'Última lectura: '+answers.map((v,i)=>'P'+(i+1)+' '+(v===null?'—':ABC[v])).join(' · '):'Último registro: '+statusLabel[status];
  playTone();const name=st.packet.roster.find(x=>x.id===student)?.name||'';
  alertMsg(name+' · '+(status==='ok'?'respuestas guardadas en memoria':statusLabel[status])+ (st.blocked?'. Retira la hoja antes de continuar.':''),'good');
  if(st.mode==='sequential'){st.student=student;st.student=nextStudent();}
@@ -320,6 +361,9 @@ $('#loadFile').onchange=async e=>{try{install(JSON.parse(await e.target.files[0]
 $('#start').onclick=startCamera;$('#stop').onclick=()=>{stopCamera();alertMsg('Cámara detenida. Los registros permanecen en memoria.','info')};
 $('#mode').onchange=e=>{st.mode=e.target.value;resetReading();renderTarget();if(st.mode==='qr'&&!st.detector)alertMsg('Inicia la cámara para comprobar si el navegador admite QR.','info')};
 $('#auto').onchange=e=>st.auto=e.target.checked;
+$('#sensitivity').onchange=e=>{st.sensitivity=e.target.value;resetReading();alertMsg('Sensibilidad ajustada. Mantén la hoja estable.','info')};
+$('#quickStudent').onchange=e=>{if(e.target.value)selectStudent(e.target.value);else{st.student=null;resetReading();renderTarget();}};
+$('#nextPending').onclick=()=>{const id=nextStudent();if(id)selectStudent(id);else alertMsg('No quedan estudiantes pendientes.','good')};
 $('#sync').onchange=e=>{st.sync=e.target.checked;if(st.sync){if(directAllowed()){testGateway();schedulePump(100);}else{connectBridge();[...st.records.values()].filter(r=>st.send.get(r.op)!=='confirmado').forEach(sendOne)}}else{st.syncInfo='Sincronización pausada.';syncStatus();}};
 $('#retrySync').onclick=()=>{st.sync=true;$('#sync').checked=true;if(directAllowed()){st.fatal=false;st.retryMs=1500;for(const r of st.records.values())if(st.send.get(r.op)!=='confirmado')st.send.set(r.op,'pendiente');testGateway();schedulePump(0);}else{connectBridge();[...st.records.values()].filter(r=>st.send.get(r.op)!=='confirmado').forEach(sendOne)}};
 $('#search').oninput=renderRoster;$('#pendingOnly').onchange=renderRoster;
