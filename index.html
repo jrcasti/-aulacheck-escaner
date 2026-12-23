@@ -5,14 +5,14 @@
 @media print{@page{size:A4;margin:8mm}body{background:white!important}.shell,.mobilebar,.toast,.modal-backdrop,#app,#projector{display:none!important}.printarea{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2mm;row-gap:1mm;align-content:start}.printcard{break-inside:avoid;border:1px dashed #999;padding:1mm}.printcard svg{width:100%;height:auto}.printarea.single{grid-template-columns:1fr}.printarea.single .printcard{width:85%;margin:0 auto}}
 [hidden]{display:none!important}.scanner-wrap{max-width:720px;margin:0 auto;padding:14px 12px 48px}.scanner-brand{display:flex;align-items:center;gap:10px;margin-bottom:13px}.scanner-brand .logo{font-size:22px}.scanner-brand h1{font-size:23px;margin:0}.scanner-brand p{font-size:12px;margin:0}.camera-box{background:#102a3c;border-radius:15px;padding:13px;color:#fff;position:relative}.camera-box h2{font-size:21px;margin-bottom:5px;color:white}.camera-box .muted{color:#c2d4dd}.viewport{position:relative;aspect-ratio:4/3;background:#0b1b28;border-radius:10px;overflow:hidden;display:grid;place-items:center;margin:12px 0}.viewport video{width:100%;height:100%;object-fit:contain;display:block}.camera-placeholder{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:8px;color:#b6cbd7;padding:20px}.guide{position:absolute;inset:12%;pointer-events:none;border:2px dashed #52dac6;border-radius:12px;box-shadow:0 0 0 30px #0c1d3040}.guide:before,.guide:after{content:'';position:absolute;width:22px;height:22px;border-top:4px solid #52dac6}.guide:before{left:-3px;top:-3px;border-left:4px solid #52dac6}.guide:after{right:-3px;top:-3px;border-right:4px solid #52dac6}.camera-box .row button{flex:1}.message{padding:12px;background:#21485b;color:#e0f3f4;border-radius:9px;font-weight:650;min-height:48px;margin-top:10px}.message[data-kind=good]{background:#146448;color:#fff}.message[data-kind=warn]{background:#795322;color:#fff3dc}.message[data-kind=error]{background:#853631;color:#fff}.person{display:flex;align-items:center;gap:12px;width:100%;color:var(--ink);background:white;border:1px solid #e0e8ec;padding:11px;text-align:left;min-height:56px}.person:hover{background:#eef6f6}.person.selected{border:2px solid var(--primary);background:#e7f5f4}.person-number{font-size:13px;color:#597385;width:24px}.person-name{flex:1;font-weight:650;line-height:1.2}.person-name small{display:block;font-size:11px;color:#657988;margin-top:5px}.status{color:#8194a0;font-size:21px}.status.green{color:#168455}.roster{display:grid;gap:7px;max-height:400px;overflow:auto;margin-top:10px}.scanner-wrap .metric{padding:10px}.scanner-wrap .metric strong{font-size:23px}.review{background:#fff7e9;border:1px solid #dcb771;border-radius:12px;padding:13px;margin-top:12px}.review .grid label{font-size:13px}.review .grid select{margin-top:5px}.review .row{margin-top:12px}.scanner-wrap .panel{margin-bottom:12px;padding:14px}.scanner-footer{position:sticky;bottom:0;padding:11px;background:#fff;border:1px solid var(--line);border-radius:12px;z-index:5;box-shadow:0 -4px 14px #17314b15}.scanner-footer .row button{flex:1}
 </style></head><body><div class="scanner-wrap">
- <header class="scanner-brand"><span class="logo">▣</span><div><h1>AulaCheck</h1><p class="muted">Escáner continuo · cámara en tiempo real</p></div></header>
+ <header class="scanner-brand"><span class="logo">▣</span><div><h1>AulaCheck</h1><p class="muted">Escáner continuo · cámara en tiempo real · v0.1.1</p></div></header>
  <section class="panel" id="loader"><h2>Abrir sesión</h2><p>Desde AulaCheck, prepara el escáner de una sesión o carga el archivo de sesión JSON.</p><input id="loadFile" type="file" accept=".json,application/json"><p id="loaderError" class="bad"></p><div class="info">La cámara analiza las marcas en memoria. No se guardan ni se envían fotografías ni video.</div></section>
  <main id="scanner" hidden>
   <section class="panel"><p class="eyebrow" id="course"></p><h2 id="title"></h2><p class="muted smalltext" id="count"></p><div class="grid cols3"><div class="metric"><span class="smalltext">Registrados</span><strong id="done">0</strong></div><div class="metric"><span class="smalltext">Pendientes</span><strong id="pending">0</strong></div><div class="metric"><span class="smalltext">Ausentes</span><strong id="absent">0</strong></div></div><div class="bar" style="margin-bottom:0"><div id="progress"></div></div></section>
   <section class="panel"><div class="grid"><div class="field"><label for="mode">Identificación de estudiantes</label><select id="mode"><option value="manual">Seleccionar nombre</option><option value="sequential">Avance automático</option><option value="qr">QR individual (si compatible)</option></select></div><div class="field"><label class="check"><input type="checkbox" id="auto" checked>Guardado automático si lectura clara</label><p class="muted smalltext">Las marcas dudosas, omisiones y reemplazos requieren revisión.</p></div></div></section>
   <section class="camera-box"><p class="muted smalltext">Escaneando a</p><h2 id="activeStudent">Selecciona estudiante</h2><p class="muted smalltext" id="targetHelp"></p><div class="viewport"><video id="video" autoplay muted playsinline></video><div class="camera-placeholder" id="cameraPlaceholder"><strong>Cámara apagada</strong><span>Inicia la cámara trasera para leer las respuestas.</span></div><div class="guide"></div></div><canvas id="frame" hidden></canvas><div class="row"><button id="start">Activar cámara</button><button id="stop" class="secondary" hidden>Detener cámara</button></div><div class="message" id="message" role="status" aria-live="polite"></div><div id="review" class="review" hidden><h3 id="reviewTitle" style="color:#17314b"></h3><p id="reviewNote" class="smalltext" style="color:#765018"></p><div class="grid cols3" id="reviewAnswers"></div><div class="row"><button id="saveReview">Confirmar y guardar</button><button id="cancelReview" class="secondary">Cancelar</button></div></div></section>
   <section class="panel" style="margin-top:12px"><div class="between"><h2>Nómina del curso</h2><label class="check"><input type="checkbox" id="pendingOnly">Solo pendientes</label></div><input id="search" placeholder="Buscar por nombre o número"><div id="roster" class="roster"></div><div class="row" style="margin-top:12px"><button class="secondary small" id="manualButton">Ingreso manual</button><button class="secondary small" id="absentBtn">Ausente</button><button class="secondary small" id="norespBtn">Sin respuesta</button></div></section>
-  <section class="panel"><h2>Sincronización</h2><label class="check"><input id="sync" type="checkbox">Sincronizar automáticamente con AulaCheck</label><p id="syncState" class="muted smalltext">Mantén abierta la pestaña de AulaCheck. Si el navegador no permite conectarlas, exporta el archivo JSON.</p><p class="smalltext">Antes de salir, exporta las respuestas y verifica que fueron registradas en la plataforma. No incluye imágenes ni nombres.</p></section>
+  <section class="panel"><h2>Sincronización</h2><label class="check"><input id="sync" type="checkbox">Sincronizar automáticamente con AulaCheck</label><p id="syncState" class="muted smalltext">Preparando la conexión directa al servidor…</p><button id="retrySync" type="button" class="secondary small">Reintentar pendientes</button><p class="smalltext">Antes de salir, exporta las respuestas y verifica que fueron registradas en la plataforma. No incluye imágenes ni nombres.</p></section>
   <footer class="scanner-footer"><p class="muted smalltext" id="localCount"></p><div class="row"><button id="export">Exportar respuestas JSON</button><button id="reset" class="secondary">Salir</button></div></footer>
  </main>
 </div>
@@ -119,7 +119,7 @@ const AC = (() => {
 if(typeof module!=='undefined')module.exports=AC;
 
 const $=s=>document.querySelector(s),ABC=AC.ABC,esc=AC.esc;
-const st={packet:null,bridgeInit:null,records:new Map(),existing:new Map(),student:null,mode:'manual',auto:true,sync:false,bridgeReady:false,stream:null,detector:null,loop:false,reading:false,candidate:null,stable:0,lastSig:'',blocked:false,clearFrames:0,review:null,send:new Map(),audio:null};
+const st={packet:null,bridgeInit:null,records:new Map(),existing:new Map(),student:null,mode:'manual',auto:true,sync:false,bridgeReady:false,stream:null,detector:null,loop:false,reading:false,candidate:null,stable:0,lastSig:'',blocked:false,clearFrames:0,review:null,send:new Map(),audio:null,generation:0,queueBusy:false,queueTimer:null,retryMs:1500,syncInfo:'',fatal:false};
 const form=$('#loader'), main=$('#scanner'), vid=$('#video'), canvas=$('#frame'), ctx=canvas.getContext('2d',{willReadFrequently:true}), message=$('#message');
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
 const statusLabel={ok:'Registrado',absent:'Ausente',noresponse:'Sin respuesta',pending:'Pendiente'};
@@ -130,10 +130,10 @@ function parsePacket(p){
  return p;
 }
 function install(p,connected=false){
- stopCamera();st.packet=parsePacket(p);st.records.clear();st.existing=new Map((p.already||[]).map(x=>[x.student,x.status]));st.send.clear();st.student=p.roster.find(x=>!st.existing.has(x.id))?.id||p.roster[0].id;
+ stopCamera();clearTimeout(st.queueTimer);st.generation++;st.queueBusy=false;st.retryMs=1500;st.fatal=false;st.syncInfo='';st.packet=parsePacket(p);st.records.clear();st.existing=new Map((p.already||[]).map(x=>[x.student,x.status]));st.send.clear();st.student=p.roster.find(x=>!st.existing.has(x.id))?.id||p.roster[0].id;
  st.blocked=false;st.review=null;st.candidate=null;st.stable=0;form.hidden=true;main.hidden=false;
  $('#course').textContent=p.course;$('#title').textContent=p.title;$('#count').textContent=p.count+' preguntas'+(p.selfAssessment?' · autoevaluación':'');
- st.bridgeReady=connected;$('#sync').checked=true;st.sync=true;if(!connected)connectBridge();
+ st.bridgeReady=connected;$('#sync').checked=true;st.sync=true;if(directAllowed())testGateway();else if(!connected)connectBridge();
  renderRoster();renderTarget();renderProgress();alertMsg('Selecciona un estudiante e inicia la cámara.','info');
 }
 function nextStudent(){const p=st.packet;const start=p.roster.findIndex(r=>r.id===st.student),rest=p.roster.slice(start+1).concat(p.roster.slice(0,start+1));return rest.find(r=>!st.records.has(r.id)&&!st.existing.has(r.id))?.id||null;}
@@ -217,6 +217,80 @@ function commit(student,status,answers=[],selfAssessment=null,method='manual',re
 function bridgeAllowed(p=st.packet){
  try{const url=new URL(p.openerOrigin);return !!window.opener&&!!p.bridgeKey&&url.protocol==='https:'&&(/(^|\.)googleusercontent\.com$/.test(url.hostname)||url.hostname==='script.google.com');}catch(e){return false}
 }
+// Direct HTTPS transport; camera frames never leave this page.
+// The POST includes only IDs, alternatives, states and the temporary write capability.
+// A separate, read-only JSONP receipt contains status booleans only. Opaque fetch alone is NOT success.
+function directAllowed(p=st.packet){
+ try{const x=p.sync;return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(x.url)&&/^[a-f0-9]{64}$/.test(x.token)&&Number.isFinite(x.expires);}catch(_){return false}
+}
+function secureHex(){return Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function jsonpSync(endpoint,params,timeout=6500){
+ return new Promise((resolve,reject)=>{
+  const cb='AC_ACK_'+secureHex().slice(0,32),url=new URL(endpoint);
+  Object.entries({...params,cb,_t:Date.now()}).forEach(([k,v])=>url.searchParams.set(k,String(v)));
+  const script=document.createElement('script');let done=false;
+  const clean=()=>{if(done)return false;done=true;clearTimeout(timer);script.remove();delete window[cb];return true;};
+  const timer=setTimeout(()=>{if(clean())reject(Error('Sin respuesta del servidor'));},timeout);
+  window[cb]=res=>{if(clean())resolve(res);};
+  script.onerror=()=>{if(clean())reject(Error('Servicio no disponible'));};
+  script.src=url.href;script.referrerPolicy='no-referrer';document.head.appendChild(script);
+ });
+}
+async function testGateway(){
+ const p=st.packet,gen=st.generation;if(!directAllowed())return;
+ try{
+  const r=await jsonpSync(p.sync.url,{ac_sync:'ping'});
+  if(gen!==st.generation)return;
+  st.syncInfo=r?.state==='ready'?'Conexión directa disponible.':'Servicio de sincronización no disponible.';
+ }catch(_){if(gen!==st.generation)return;st.syncInfo='Comprobando conexión directa; se reintentará automáticamente.';}
+ if(gen===st.generation){syncStatus();schedulePump(100);}
+}
+function schedulePump(ms=100){
+ if(!st.packet||!directAllowed()||!st.sync||st.fatal||st.queueBusy)return;
+ clearTimeout(st.queueTimer);st.queueTimer=setTimeout(directPump,ms);
+}
+function rejectionText(code){
+ return {access:'La autorización venció o no es válida. Abre de nuevo la sesión.',closed:'La sesión está cerrada o el docente ya no tiene acceso.',disabled:'El administrador debe habilitar el servicio de sincronización.',format:'La solicitud no tiene el formato válido.',duplicate:'Ya existe un registro distinto; revisa el estudiante.',invalid:'Respuesta inválida.'}[code]||'El servidor rechazó la lectura.';
+}
+async function directPump(){
+ if(!directAllowed()||!st.sync||st.fatal||st.queueBusy)return;
+ const p=st.packet,gen=st.generation,batch=[...st.records.values()].filter(r=>!['confirmado','rechazado'].includes(st.send.get(r.op))).slice(0,12);
+ if(!batch.length)return;
+ if(Date.now()>=p.sync.expires){st.fatal=true;st.syncInfo='Autorización vencida. Abre de nuevo la sesión. Exporta lo que está pendiente.';syncStatus();return;}
+ st.queueBusy=true;
+ batch.forEach(r=>st.send.set(r.op,'enviando'));st.syncInfo='Enviando respuestas (sin imágenes)…';syncStatus();
+ let reply=null,receipt=secureHex(),controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),24000);
+ try{
+  const body=JSON.stringify({kind:'aulacheck-sync-v1',session:p.session,token:p.sync.token,receipt,records:batch});
+  // Cross-origin POST is a simple request. Never infer success from its opaque response.
+  const post=fetch(p.sync.url,{method:'POST',mode:'no-cors',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=UTF-8'},body,signal:controller.signal}).catch(()=>null);
+  await Promise.race([post,sleep(1800)]);
+  for(let j=0;j<4&&gen===st.generation;j++){
+   try{reply=await jsonpSync(p.sync.url,{ac_sync:'ack',receipt},4200);}catch(_){reply=null;}
+   if(reply&&['done','rejected','retry'].includes(reply.state))break;
+   await sleep(1300);
+  }
+  if(gen!==st.generation)return;
+  if(reply?.state==='done'&&Array.isArray(reply.results)&&reply.results.length===batch.length){
+    st.retryMs=1500;let err='';
+    batch.forEach((r,i)=>{const res=reply.results[i];st.send.set(r.op,res.ok?'confirmado':'rechazado');if(!res.ok)err=rejectionText(res.code);});
+    st.syncInfo=err||'Guardado automático confirmado en Google Sheets.';
+    if(err)alertMsg(err,'warn');
+  }else if(reply?.state==='rejected'){
+    batch.forEach(r=>st.send.set(r.op,'rechazado'));st.fatal=true;st.syncInfo=rejectionText(reply.code)+' Exporta los resultados pendientes.';alertMsg(st.syncInfo,'warn');
+  }else{
+    batch.forEach(r=>st.send.set(r.op,'pendiente'));st.retryMs=Math.min(20000,st.retryMs*2);st.syncInfo='Sin confirmación todavía. Reintento automático en '+Math.round(st.retryMs/1000)+' s.';
+  }
+ }catch(_){
+   if(gen!==st.generation)return;batch.forEach(r=>st.send.set(r.op,'pendiente'));st.retryMs=Math.min(20000,st.retryMs*2);st.syncInfo='Sin conexión; reintentando automáticamente.';
+ }finally{
+   clearTimeout(timer);controller.abort();
+   if(gen===st.generation){st.queueBusy=false;syncStatus();schedulePump(st.retryMs);}
+ }
+}
+window.addEventListener('online',()=>{if(directAllowed()){st.retryMs=1500;schedulePump(0);}});
 function connectBridge(){
  if(!bridgeAllowed()){ $('#syncState').textContent='Sin conexión con el portal. Exporta el JSON de resultados al terminar.'; return; }
  const p=st.packet;window.opener.postMessage({kind:'aulacheck-hello',bridgeKey:p.bridgeKey,session:p.session},p.openerOrigin);
@@ -224,9 +298,10 @@ function connectBridge(){
 }
 function syncStatus(){
  const saved=[...st.records.values()].filter(r=>st.send.get(r.op)==='confirmado').length,pending=st.records.size-saved;
- $('#syncState').textContent=saved+' confirmados por el portal · '+pending+' aún sin confirmar. '+(pending?'Exporta como respaldo.':'');
+ $('#syncState').textContent=saved+' confirmados por el servidor · '+pending+' aún sin confirmar. '+(st.syncInfo|| (pending?'Esperando confirmación…':''));
 }
 function sendOne(r){
+ if(directAllowed()){st.send.set(r.op,'pendiente');syncStatus();schedulePump(100);return;}
  if(!st.bridgeReady||!st.sync||!bridgeAllowed()){st.send.set(r.op,'pendiente');syncStatus();return;}
  const p=st.packet;st.send.set(r.op,'enviando');syncStatus();
  window.opener.postMessage({kind:'aulacheck-save',bridgeKey:p.bridgeKey,session:p.session,record:r},p.openerOrigin);
@@ -234,8 +309,8 @@ function sendOne(r){
 window.addEventListener('message',ev=>{
  const p=st.packet||st.bridgeInit,x=ev.data;
  if(!p||!x||ev.source!==window.opener||ev.origin!==p.openerOrigin||x.bridgeKey!==p.bridgeKey||x.session!==p.session)return;
- if(x.kind==='aulacheck-ready'){if(!st.packet){try{install({...x.packet,openerOrigin:p.openerOrigin},true);st.bridgeInit=null;}catch(e){$('#loaderError').textContent=e.message;return;}}st.bridgeReady=true;$('#syncState').textContent='Portal conectado. Las lecturas se guardarán solo como respuestas.';if(st.sync)[...st.records.values()].forEach(sendOne);}
- if(x.kind==='aulacheck-ack'){st.send.set(x.op,x.result?.ok?'confirmado':'rechazado');syncStatus();if(!x.result?.ok)alertMsg('El portal no confirmó este resultado: '+(x.result?.error||'Error')+'. Exporta el respaldo.','warn');}
+ if(x.kind==='aulacheck-ready'){if(!st.packet){try{install({...x.packet,openerOrigin:p.openerOrigin},true);st.bridgeInit=null;}catch(e){$('#loaderError').textContent=e.message;return;}}st.bridgeReady=true;if(!directAllowed())$('#syncState').textContent='Portal conectado. El guardado depende de la pestaña original.';if(st.sync)[...st.records.values()].filter(r=>st.send.get(r.op)!=='confirmado').forEach(sendOne);}
+ if(x.kind==='aulacheck-ack'&&!directAllowed()){st.send.set(x.op,x.result?.ok?'confirmado':'rechazado');syncStatus();if(!x.result?.ok)alertMsg('El portal no confirmó este resultado: '+(x.result?.error||'Error')+'. Exporta el respaldo.','warn');}
 });
 function exportResults(){
  const payload={kind:'aulacheck-results-v1',session:st.packet.session,records:[...st.records.values()]};
@@ -245,7 +320,8 @@ $('#loadFile').onchange=async e=>{try{install(JSON.parse(await e.target.files[0]
 $('#start').onclick=startCamera;$('#stop').onclick=()=>{stopCamera();alertMsg('Cámara detenida. Los registros permanecen en memoria.','info')};
 $('#mode').onchange=e=>{st.mode=e.target.value;resetReading();renderTarget();if(st.mode==='qr'&&!st.detector)alertMsg('Inicia la cámara para comprobar si el navegador admite QR.','info')};
 $('#auto').onchange=e=>st.auto=e.target.checked;
-$('#sync').onchange=e=>{st.sync=e.target.checked;if(st.sync){connectBridge();[...st.records.values()].forEach(sendOne)}};
+$('#sync').onchange=e=>{st.sync=e.target.checked;if(st.sync){if(directAllowed()){testGateway();schedulePump(100);}else{connectBridge();[...st.records.values()].filter(r=>st.send.get(r.op)!=='confirmado').forEach(sendOne)}}else{st.syncInfo='Sincronización pausada.';syncStatus();}};
+$('#retrySync').onclick=()=>{st.sync=true;$('#sync').checked=true;if(directAllowed()){st.fatal=false;st.retryMs=1500;for(const r of st.records.values())if(st.send.get(r.op)!=='confirmado')st.send.set(r.op,'pendiente');testGateway();schedulePump(0);}else{connectBridge();[...st.records.values()].filter(r=>st.send.get(r.op)!=='confirmado').forEach(sendOne)}};
 $('#search').oninput=renderRoster;$('#pendingOnly').onchange=renderRoster;
 $('#roster').onclick=e=>{let b=e.target.closest('[data-student]');if(b){if(st.mode==='qr'){st.mode='manual';$('#mode').value='manual'}selectStudent(b.dataset.student)}};
 $('#absentBtn').onclick=()=>{if(st.student&&confirm('¿Registrar ausente?'))commit(st.student,'absent',[],null,'manual',statusFor(st.student)!=='pending')};
@@ -254,7 +330,7 @@ $('#manualButton').onclick=()=>{if(st.student)review(st.student,{rows:Array.from
 $('#saveReview').onclick=()=>{const p=st.review;if(!p)return;const ans=[...document.querySelectorAll('[data-q]')].map(el=>el.value===''?null:Number(el.value)),r=$('#reviewRating')?.value;commit(p.student,'ok',ans,r==null||r===''?null:Number(r),st.stream?(st.mode==='qr'?'qr':'camera'):'manual',p.prev)};
 $('#cancelReview').onclick=()=>{st.review=null;$('#review').hidden=true;st.blocked=!!st.stream;resetReading();alertMsg('Retira o corrige la hoja antes de continuar.','warn')};
 $('#export').onclick=exportResults;
-$('#reset').onclick=()=>{if(st.records.size&&!confirm('¿Salir? Exporta antes los cambios no guardados en AulaCheck.'))return;stopCamera();st.packet=null;st.bridgeInit=null;st.records.clear();form.hidden=false;main.hidden=true;};
+$('#reset').onclick=()=>{if(st.records.size&&!confirm('¿Salir? Exporta antes los cambios no guardados en AulaCheck.'))return;stopCamera();clearTimeout(st.queueTimer);st.generation++;st.queueBusy=false;st.packet=null;st.bridgeInit=null;st.records.clear();form.hidden=false;main.hidden=true;};
 window.addEventListener('beforeunload',e=>{if(st.records.size){e.preventDefault();e.returnValue='';}});
 window.addEventListener('pagehide',()=>{st.stream?.getTracks().forEach(t=>t.stop())});
 try{
