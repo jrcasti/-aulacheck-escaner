@@ -63,19 +63,25 @@ details.panel summary{font-weight:700;cursor:pointer}
 .live-answers{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
 .answer-chip{font-size:13px;padding:4px 8px;border-radius:12px;background:#18493d;color:#b2fbd4;font-weight:750}.answer-chip.uncertain{background:#795322;color:#fff3dc}
 #cameraReceipt{margin:8px 0;font-weight:700;text-align:center;min-height:0}
+
+.alignment-guide[data-state=grid],.alignment-guide[data-state=partial]{color:#ffd16c}
+.alignment-guide .candidate-point{fill:none;stroke:#ffd16c;stroke-width:2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 1px 2px #0b1b28)}
+.alignment-status[data-state=grid],.alignment-status[data-state=partial]{color:#ffda81}
+.scan-heartbeat{position:absolute;z-index:2;top:8px;left:8px;background:#102a3cdd;color:#ebf8fa;padding:4px 8px;border-radius:8px;font-size:12px;font-weight:650;pointer-events:none}
+.restart-camera{display:block;margin:0 auto 10px;width:auto}
 </style></head><body><div class="scanner-wrap">
- <header class="scanner-brand"><span class="logo">▣</span><div><h1>AulaCheck</h1><p class="muted">Escáner continuo · cámara en tiempo real · v0.3.2</p></div></header>
+ <header class="scanner-brand"><span class="logo">▣</span><div><h1>AulaCheck</h1><p class="muted">Escáner continuo · cámara en tiempo real · v0.3.3</p></div></header>
  <section class="panel" id="loader"><h2>Abrir sesión</h2><p>Desde AulaCheck, prepara el escáner de una sesión o carga el archivo de sesión JSON.</p><input id="loadFile" type="file" accept=".json,application/json"><p id="loaderError" class="bad"></p><div class="info">La cámara analiza las marcas en memoria. No se guardan ni se envían fotografías ni video.</div></section>
  <main id="scanner" hidden>
   <section class="panel"><p class="eyebrow" id="course"></p><h2 id="title"></h2><p class="muted smalltext" id="count"></p><div class="grid cols3"><div class="metric"><span class="smalltext">Registrados</span><strong id="done">0</strong></div><div class="metric"><span class="smalltext">Pendientes</span><strong id="pending">0</strong></div><div class="metric"><span class="smalltext">Ausentes</span><strong id="absent">0</strong></div></div><div class="bar" style="margin-bottom:0"><div id="progress"></div></div></section>
   <section class="panel"><div class="grid"><div class="field"><label for="mode">Identificación de estudiantes</label><select id="mode"><option value="manual">Seleccionar nombre</option><option value="sequential">Avance automático</option><option value="qr">QR individual (si compatible)</option></select></div><div class="field"><label for="sensitivity">Tipo de marca</label><select id="sensitivity"><option value="grafito">Lápiz grafito / X (recomendado)</option><option value="tinta">Tinta / plumón</option><option value="alta">Alta sensibilidad (marcas muy claras)</option></select></div><div class="field"><label class="check"><input type="checkbox" id="auto" checked>Guardado automático si lectura clara</label><p class="muted smalltext">Solo se analizan las preguntas activas. Las marcas dobles o ambiguas, omisiones y reemplazos requieren revisión.</p></div></div></section>
-  <section class="camera-box"><p class="muted smalltext">Escaneando a</p><h2 id="activeStudent">Selecciona estudiante</h2><p class="muted smalltext" id="targetHelp"></p><div class="field"><label for="quickStudent" style="color:white">Estudiante</label><select id="quickStudent"></select></div><div class="row"><button class="secondary small" id="nextPending">Siguiente pendiente</button></div><div class="viewport"><video id="video" autoplay muted playsinline></video><div class="camera-placeholder" id="cameraPlaceholder"><strong>Cámara apagada</strong><span>Inicia la cámara trasera para leer las respuestas.</span></div><svg id="alignmentGuide" class="alignment-guide" hidden aria-hidden="true" preserveAspectRatio="xMidYMid meet"></svg><div id="cameraFeedback" class="camera-feedback" hidden><span id="cameraIcon"></span><strong id="cameraHeadline"></strong><small id="cameraDetail"></small></div></div><div id="liveAnswers" class="live-answers" aria-label="Alternativas detectadas"></div><p class="smalltext muted" style="margin:5px 0;text-align:center">Círculos verdes = marcas leídas, no respuestas correctas.</p><div id="review" class="review" hidden><h3 id="reviewTitle" style="color:#17314b"></h3><p id="reviewNote" class="smalltext" style="color:#765018"></p><div class="grid cols3" id="reviewAnswers"></div><div class="row"><button class="secondary" id="retryRead">Reintentar lectura</button><button id="saveReview">Confirmar y guardar</button><button id="cancelReview" class="secondary">Cancelar</button></div></div><p class="smalltext muted" id="cameraReceipt" role="status" aria-live="polite"></p><p id="alignmentStatus" class="alignment-status" hidden></p><canvas id="frame" hidden></canvas><div class="row"><button id="start">Activar cámara</button><button id="stop" class="secondary" hidden>Detener cámara</button></div><div class="message" id="message" role="status" aria-live="polite"></div><div id="lastRead" class="last-read" aria-live="polite"></div></section>
+  <section class="camera-box"><p class="muted smalltext">Escaneando a</p><h2 id="activeStudent">Selecciona estudiante</h2><p class="muted smalltext" id="targetHelp"></p><div class="field"><label for="quickStudent" style="color:white">Estudiante</label><select id="quickStudent"></select></div><div class="row"><button class="secondary small" id="nextPending">Siguiente pendiente</button><button class="secondary small" id="restartCamera" hidden>Reiniciar cámara</button></div><div class="viewport"><span id="scanHeartbeat" class="scan-heartbeat">Cámara detenida</span><video id="video" autoplay muted playsinline></video><div class="camera-placeholder" id="cameraPlaceholder"><strong>Cámara apagada</strong><span>Inicia la cámara trasera para leer las respuestas.</span></div><svg id="alignmentGuide" class="alignment-guide" hidden aria-hidden="true" preserveAspectRatio="xMidYMid meet"></svg><div id="cameraFeedback" class="camera-feedback" hidden><span id="cameraIcon"></span><strong id="cameraHeadline"></strong><small id="cameraDetail"></small></div></div><div id="liveAnswers" class="live-answers" aria-label="Alternativas detectadas"></div><p class="smalltext muted" style="margin:5px 0;text-align:center">Círculos verdes = marcas leídas, no respuestas correctas.</p><div id="review" class="review" hidden><h3 id="reviewTitle" style="color:#17314b"></h3><p id="reviewNote" class="smalltext" style="color:#765018"></p><div class="grid cols3" id="reviewAnswers"></div><div class="row"><button class="secondary" id="retryRead">Reintentar lectura</button><button id="saveReview">Confirmar y guardar</button><button id="cancelReview" class="secondary">Cancelar</button></div></div><p class="smalltext muted" id="cameraReceipt" role="status" aria-live="polite"></p><p id="alignmentStatus" class="alignment-status" hidden></p><canvas id="frame" hidden></canvas><div class="row"><button id="start">Activar cámara</button><button id="stop" class="secondary" hidden>Detener cámara</button></div><div class="message" id="message" role="status" aria-live="polite"></div><div id="lastRead" class="last-read" aria-live="polite"></div></section>
   <section class="panel" style="margin-top:12px"><div class="between"><h2>Nómina del curso</h2><label class="check"><input type="checkbox" id="pendingOnly">Solo pendientes</label></div><input id="search" placeholder="Buscar por nombre o número"><div id="roster" class="roster"></div><div class="row" style="margin-top:12px"><button class="secondary small" id="manualButton">Ingreso manual</button><button class="secondary small" id="absentBtn">Ausente</button><button class="secondary small" id="norespBtn">Sin respuesta</button></div></section>
   <section class="panel"><h2>Sincronización</h2><label class="check"><input id="sync" type="checkbox">Sincronizar automáticamente con AulaCheck</label><p id="syncState" class="muted smalltext">Preparando la conexión directa al servidor…</p><button id="retrySync" type="button" class="secondary small">Reintentar pendientes</button><p class="smalltext">Antes de salir, exporta las respuestas y verifica que fueron registradas en la plataforma. No incluye imágenes ni nombres.</p></section>
   <footer class="scanner-footer"><p class="muted smalltext" id="localCount"></p><div class="row"><button id="export">Exportar respuestas JSON</button><button id="reset" class="secondary">Salir</button></div></footer>
  </main>
 </div>
-<script>/* AulaCheck: same geometry for printing and OMR. No image persistence/network. */
+<script type="text/plain" id="omrWorkerSource">/* AulaCheck: same geometry for printing and OMR. No image persistence/network. */
 const AC = (() => {
   const ABC='ABCD';
   const esc = x => String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -133,36 +139,81 @@ const AC = (() => {
     for(let i=0,j=0;i<data.length;i+=4,j++){const g=(data[i]*77+data[i+1]*150+data[i+2]*29)>>8;gray[j]=g;hist[g]++;}
     let acc=0,lo=0,hi=255;for(let i=0;i<256;i++){acc+=hist[i];if(acc>=gray.length*.005){lo=i;break}}acc=0;for(let i=255;i>=0;i--){acc+=hist[i];if(acc>=gray.length*.10){hi=i;break}}
     if(hi-lo<30)return {ok:false,reason:'Contraste insuficiente'};
-    const thresh=Math.min(145,lo+(hi-lo)*.45),visited=new Uint8Array(w*h),queue=new Int32Array(w*h),candidates=[];
-    for(let p=0;p<gray.length;p++){
-      if(visited[p]||gray[p]>thresh)continue;visited[p]=1;let tail=1,head=0;queue[0]=p;let minX=w,maxX=0,minY=h,maxY=0,sx=0,sy=0;
-      while(head<tail){let q=queue[head++],x=q%w,y=(q/w)|0;minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);sx+=x;sy+=y;
-        for(let z of [x>0?q-1:-1,x<w-1?q+1:-1,y>0?q-w:-1,y<h-1?q+w:-1])if(z>=0&&!visited[z]&&gray[z]<=thresh){visited[z]=1;queue[tail++]=z;}
-      }
-      const bw=maxX-minX+1,bh=maxY-minY+1,fill=tail/(bw*bh),ratio=bw/bh;
-      if(bw>=8&&bh>=8&&bw<Math.min(w,h)*.15&&bh<Math.min(w,h)*.15&&ratio>.62&&ratio<1.6&&fill>.63)candidates.push({x:sx/tail,y:sy/tail,size:Math.sqrt(tail),fill});
-    }
-    if(candidates.length<4)return {ok:false,reason:'Busca las cuatro marcas negras'};
-    // Rank likely corners; guide expects an upright card filling most of frame.
-    const dirs=[[0,0],[w,0],[w,h],[0,h]],sets=dirs.map(([x,y],i)=>candidates.filter(c=>(i===0||i===3?c.x<w*.58:c.x>w*.42)&&(i===0||i===1?c.y<h*.58:c.y>h*.42)).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y)).slice(0,5));
-    let best=null;
+    const baseThreshold=Math.min(145,lo+(hi-lo)*.45),visited=new Uint8Array(w*h),queue=new Int32Array(w*h);
     const at=(X,Y)=>{const x=Math.round(X),y=Math.round(Y);return x>=0&&y>=0&&x<w&&y<h?gray[y*w+x]:null;};
+    // Use compact flood fill without allocating one array for every pixel.
+    // A second (darker) threshold separates black paper squares from dark
+    // grain, shadows and other desk texture. The same strict geometric
+    // and printed-grid verification is required before any answer is stored.
+    function components(thresh){
+      visited.fill(0);const candidates=[];
+      for(let p=0;p<gray.length;p++){
+        if(visited[p]||gray[p]>thresh)continue;
+        visited[p]=1;let tail=1,head=0;queue[0]=p;let minX=w,maxX=0,minY=h,maxY=0,sx=0,sy=0;
+        while(head<tail){
+          const q=queue[head++],x=q%w,y=(q/w)|0;
+          minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);sx+=x;sy+=y;
+          let z=q-1;if(x>0&&!visited[z]&&gray[z]<=thresh){visited[z]=1;queue[tail++]=z;}
+          z=q+1;if(x<w-1&&!visited[z]&&gray[z]<=thresh){visited[z]=1;queue[tail++]=z;}
+          z=q-w;if(y>0&&!visited[z]&&gray[z]<=thresh){visited[z]=1;queue[tail++]=z;}
+          z=q+w;if(y<h-1&&!visited[z]&&gray[z]<=thresh){visited[z]=1;queue[tail++]=z;}
+        }
+        const bw=maxX-minX+1,bh=maxY-minY+1,fill=tail/(bw*bh),ratio=bw/bh;
+        if(bw<7||bh<7||bw>=Math.min(w,h)*.15||bh>=Math.min(w,h)*.15||ratio<=.58||ratio>=1.72||fill<.58)continue;
+        const x=sx/tail,y=sy/tail,size=Math.sqrt(tail),center=at(x,y);
+        const rim=[[x-bw*.76,y],[x+bw*.76,y],[x,y-bh*.76],[x,y+bh*.76]].map(p=>at(...p)).filter(v=>v!==null);
+        const contrast=rim.length?rim.reduce((a,b)=>a+b,0)/rim.length-center:0;
+        if(contrast<18)continue;
+        candidates.push({x,y,size,fill,contrast});
+      }
+      return candidates;
+    }
+    let best=null,partial=[];
     function getAvg(map,x,y,r){let vals=[];for(let dy=-r;dy<=r;dy+=Math.max(1,r/3))for(let dx=-r;dx<=r;dx+=Math.max(1,r/3))if(dx*dx+dy*dy<=r*r){const v=at(...map(x+dx,y+dy));if(v!==null)vals.push(v);}return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null;}
-    for(const a of sets[0])for(const b of sets[1])for(const c of sets[2])for(const d of sets[3]){
-      if(new Set([a,b,c,d]).size!==4)continue;
-      const arr=[a,b,c,d],sizes=arr.map(p=>p.size);if(Math.max(...sizes)/Math.min(...sizes)>1.9)continue;
+    function inspect(a,b,c,d){
+      if(a===b||a===c||a===d||b===c||b===d||c===d)return;
+      const arr=[a,b,c,d],sizes=arr.map(p=>p.size);
+      if(Math.max(...sizes)/Math.min(...sizes)>2.1)return;
       const top=Math.hypot(b.x-a.x,b.y-a.y),bot=Math.hypot(c.x-d.x,c.y-d.y),left=Math.hypot(d.x-a.x,d.y-a.y),right=Math.hypot(c.x-b.x,c.y-b.y);
-      if(Math.min(top,bot)<w*.28||Math.min(left,right)<h*.22)continue;
-      const aspect=(top+bot)/(left+right),expect=(l.W-56)/(l.H-56);if(aspect/expect<.65||aspect/expect>1.5)continue;
-      const map=homography(l.markers,arr.map(p=>[p.x,p.y]));if(!map)continue;
-      const black=l.markers.map(([x,y])=>getAvg(map,x,y,6)),white=l.markers.map(([x,y])=>getAvg(map,x+(x<l.W/2?20:-20),y+(y<l.H/2?17:-17),4));if([...black,...white].includes(null))continue;
-      const dark=black.reduce((a,b)=>a+b)/4,light=white.reduce((a,b)=>a+b)/4;if(light-dark<65||black.some(v=>v>dark+35))continue;
-      const orient=getAvg(map,66,28,3),near=getAvg(map,83,28,3);if(orient===null||near===null||orient>dark+45||near<light-55)continue;
-      const predicted=(top+bot)/2/(l.W-56)*22,avgSize=sizes.reduce((a,b)=>a+b)/4;if(avgSize/predicted<.55||avgSize/predicted>1.5)continue;
+      // Correctly ordered convex corners; portrait camera may have ample room
+      // above or below the small landscape ticket.
+      if(b.x<=a.x||c.x<=d.x||d.y<=a.y||c.y<=b.y||Math.min(top,bot)<w*.24||Math.min(left,right)<Math.min(w,h)*.20)return;
+      const aspect=(top+bot)/(left+right),expect=(l.W-56)/(l.H-56);
+      if(aspect/expect<.65||aspect/expect>1.5)return;
+      const predicted=(top+bot)/2/(l.W-56)*22,avgSize=sizes.reduce((a,b)=>a+b)/4;
+      if(avgSize/predicted<.48||avgSize/predicted>1.6)return;
+      const map=homography(l.markers,arr.map(p=>[p.x,p.y]));if(!map)return;
+      const black=l.markers.map(([x,y])=>getAvg(map,x,y,6)),white=l.markers.map(([x,y])=>getAvg(map,x+(x<l.W/2?20:-20),y+(y<l.H/2?17:-17),4));
+      if([...black,...white].includes(null))return;
+      const dark=black.reduce((a,b)=>a+b)/4,light=white.reduce((a,b)=>a+b)/4;
+      if(light-dark<60||black.some(v=>v>dark+36)||white.some((v,i)=>v-black[i]<42))return;
+      const orient=getAvg(map,66,28,3),near=getAvg(map,83,28,3);
+      if(orient===null||near===null||orient>dark+49||near<light-55||near-orient<30)return;
       const score=top+bot+left+right-(Math.max(...sizes)-Math.min(...sizes))*8;
       if(!best||score>best.score)best={map,score,dark,light,points:arr};
     }
-    if(!best)return {ok:false,reason:'Alinea la hoja completa, derecha y sin sombras'};
+    const expect=(l.W-56)/(l.H-56);
+    // Prefer the normal centered case, then pair black marks independent of
+    // where the ticket is in the camera (important in a vertical viewport).
+    for(const threshold of [...new Set([Math.round(baseThreshold),Math.round(Math.max(40,baseThreshold*.72)),Math.round(Math.min(175,baseThreshold+24))])]){
+      const cs=components(threshold);
+      const rank=cs.slice().sort((a,b)=>(b.contrast+b.fill*30+Math.min(b.size,24))-(a.contrast+a.fill*30+Math.min(a.size,24))).slice(0,32);
+      if(rank.length>partial.length)partial=rank.slice(0,8).map(p=>[p.x,p.y]);
+      if(rank.length<4)continue;
+      const dirs=[[0,0],[w,0],[w,h],[0,h]],sets=dirs.map(([x,y],i)=>rank.filter(c=>(i===0||i===3?c.x<w*.64:c.x>w*.36)&&(i===0||i===1?c.y<h*.64:c.y>h*.36)).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y)).slice(0,5));
+      for(const a of sets[0])for(const b of sets[1])for(const c of sets[2])for(const d of sets[3])inspect(a,b,c,d);
+      if(!best){
+        for(const a of rank)for(const b of rank){
+          const dx=b.x-a.x,dy=b.y-a.y;
+          if(dx<w*.24||Math.abs(dy)>dx*.46||a.size/b.size<.48||a.size/b.size>2.1)continue;
+          const D=Math.hypot(dx,dy)/expect,px=-dy/expect,py=dx/expect;
+          const nearest=(x,y)=>rank.filter(q=>q!==a&&q!==b&&Math.hypot(q.x-x,q.y-y)<D*.46).sort((q,r)=>Math.hypot(q.x-x,q.y-y)-Math.hypot(r.x-x,r.y-y)).slice(0,4);
+          for(const d of nearest(a.x+px,a.y+py))for(const c of nearest(b.x+px,b.y+py))inspect(a,b,c,d);
+        }
+      }
+      if(best)break;
+    }
+    if(!best)return {ok:false,stage:'corners',partialPoints:partial,reason:partial.length<4?'Busca los cuatro cuadros negros; acércate un poco.':'Ajusta la inclinación o iluminación; mantén los cuatro cuadros visibles.'};
     const {map,dark,light}=best;
     // Refine the printed answer grid against its own ring outlines. Small
     // print offsets, paper curl and blurred borders can move the apparent
@@ -193,7 +244,243 @@ const AC = (() => {
       const center=fit;
       for(let dy=center.dy-2;dy<=center.dy+2;dy++)for(let dx=center.dx-2;dx<=center.dx+2;dx++){const f=gridFit(dx,dy);if(f.score>fit.score)fit=f;}
     }
-    if(fit.supported<.70||fit.mean<.43)return {ok:false,reason:'No se reconoce la cuadrícula de las preguntas activas'};
+    if(fit.supported<.70||fit.mean<.43)return {ok:false,stage:'grid',points:best.points.map(p=>[p.x,p.y]),reason:'Cuatro cuadros ubicados. Mantén la hoja estable para reconocer los círculos.'};
+    const positions=Array.from({length:n},(_,i)=>[0,1,2,3].map(j=>{
+      const [x,y]=l.bubble(i,j);let bx=x+fit.dx,by=y+fit.dy,score=ringScore(bx,by);
+      // A limited local correction for perspective/printing variation. Penalize
+      // departures from the common grid so a stray line cannot pull a circle.
+      for(let dy=-3;dy<=3;dy+=1.5)for(let dx=-3;dx<=3;dx+=1.5){
+        const cx=x+fit.dx+dx,cy=y+fit.dy+dy,s=ringScore(cx,cy)-.022*Math.hypot(dx,dy);
+        if(s>score){score=s;bx=cx;by=cy;}
+      }
+      return [bx,by];
+    }));
+    // Local contrast against paper, not a global black/white cutoff.
+    // Measure interior coverage and coherent crossing strokes independently.
+    const setting=({tinta:{abs:26,rel:.16},grafito:{abs:14,rel:.085},alta:{abs:9,rel:.055}})[sensitivity]||{abs:14,rel:.085};
+    function ink(x,y,r){
+      const outer=r===11?22:18, samples=[];
+      for(let a=0;a<24;a++){let t=a*Math.PI/12;for(let dr of [0,3]){const v=at(...map(x+Math.cos(t)*(outer+dr),y+Math.sin(t)*(outer+dr)));if(v!==null)samples.push(v);}}
+      samples.sort((a,b)=>a-b);const paper=samples[Math.floor(samples.length*.65)]??light;
+      // Estimate local paper noise; the soft pass never samples the printed ring.
+      const median=samples[Math.floor(samples.length*.5)]??paper;
+      const spread=Math.max(0,paper-median);
+      const threshold=Math.max(setting.abs,(paper-dark)*setting.rel);
+      const softThreshold=Math.max(sensitivity==='alta'?5:7,(paper-dark)*(sensitivity==='alta'?.025:.035),spread*2+3);
+      const darkness=(dx,dy)=>Math.max(0,paper-(at(...map(x+dx,y+dy))??paper));
+      function measure(radius,cutoff){
+        let total=0,count=0,eff=0,center=0,centerN=0;
+        for(let dy=-radius;dy<=radius;dy++)for(let dx=-radius;dx<=radius;dx++)if(dx*dx+dy*dy<=radius*radius){let d=darkness(dx,dy);total++;if(d>=cutoff)count++;eff+=Math.min(1,d/(cutoff*2));if(dx*dx+dy*dy<=radius*radius*.22){centerN++;if(d>=cutoff)center++;}}
+        const coverage=count/total,weighted=eff/total,central=center/centerN;
+        let cross=0,arms=0;
+        for(let angle=0;angle<Math.PI/2;angle+=Math.PI/18){
+          let scores=[];
+          for(let j=0;j<4;j++){let t=angle+j*Math.PI/2,c=Math.cos(t),s=Math.sin(t),hit=0,k=0;
+            for(let d=radius*.31;d<=radius*.83;d+=1.2){let v=0;for(let off of [-1.5,0,1.5])v=Math.max(v,darkness(c*d-s*off,s*d+c*off));hit+=v>=cutoff?1:0;k++;}
+            scores.push(hit/k);
+          }
+          const score=Math.min(...scores),mean=scores.reduce((a,b)=>a+b,0)/4;if(score>cross||(score===cross&&mean>arms)){cross=score;arms=mean;}
+        }
+        return {coverage,weighted,central,cross,arms};
+      }
+      const m=measure(r,threshold),soft=sensitivity==='tinta'?m:measure(r+1,Math.min(threshold,softThreshold));
+      const {coverage,weighted,central,cross,arms}=m;
+      const strong=(coverage>=.40&&central>=.16&&weighted>=.21)||(coverage>=.21&&central>=.31&&weighted>=.13)||(coverage>=.075&&central>=.12&&cross>=.50&&arms>=.69&&weighted>=.06);
+      const recovered=sensitivity!=='tinta'&&((soft.coverage>=.36&&soft.central>=.18&&soft.weighted>=.16)||(soft.coverage>=.17&&soft.central>=.26&&soft.weighted>=.10)||(soft.coverage>=.065&&soft.central>=.105&&soft.cross>=.50&&soft.arms>=.68&&soft.weighted>=.04));
+      // A printed ring/edge shadow is not a mark. Require actual interior
+      // evidence, or coherent broad shading inside the circle. A competing
+      // interior stroke still triggers review, even if too weak to select.
+      const trace=(coverage>=.055&&central>=.075&&weighted>=.045)||(sensitivity!=='tinta'&&soft.coverage>=.06&&soft.central>=.09&&soft.weighted>=.045);
+      return {coverage,weighted,central,cross,strong,recovered,trace};
+    }
+    function classify(marks,geometry){
+      const order=marks.map((m,i)=>({...m,i})).sort((a,b)=>b.weighted-a.weighted);
+      const strong=order.filter(m=>m.strong||m.recovered),values=marks.map(m=>Math.round(m.coverage*100)/100),candidates=order.filter(m=>m.trace||m.strong||m.recovered).map(m=>m.i);
+      if(strong.length===1&&order.filter(m=>m.i!==strong[0].i).every(m=>!m.trace))return {state:'ok',value:strong[0].i,values,geometry,candidates,confidence:strong[0].strong?'strong':'soft'};
+      if(!candidates.length)return {state:'blank',value:null,values,geometry,candidates};
+      return {state:'doubt',value:null,values,geometry,candidates};
+    }
+    function projected(x,y,r){const [cx,cy]=map(x,y);const edge=[map(x+r,y),map(x-r,y),map(x,y+r),map(x,y-r)];return {x:cx,y:cy,r:edge.reduce((sum,p)=>sum+Math.hypot(p[0]-cx,p[1]-cy),0)/4};}
+    // Only the rows actually present in this evaluation are read, returned,
+    // counted, or allowed to trigger a review. Printed spare rows are ignored.
+    const rows=positions.map(row=>classify(row.map(([x,y])=>ink(x,y,11)),row.map(([x,y])=>projected(x,y,19))));
+    const rating=self?classify([0,1,2].map(j=>ink(120+j*180,l.selfY,8)),[0,1,2].map(j=>projected(120+j*180,l.selfY,16))):null;
+    return {ok:true,rows,answers:rows.map(r=>r.value),rating,extra:false,doubt:rows.some(r=>r.state==='doubt')||rating?.state==='doubt',points:best.points.map(p=>[p.x,p.y])};
+  }
+  return {ABC,esc,layout,ticketSVG,qrMatrix,qrSvg,scan};
+})();
+if(typeof module!=='undefined')module.exports=AC;
+
+/* The complete core is prepended by the scanner build. No network or storage. */
+self.onmessage=event=>{
+ const {id,image,count,self:rating,sensitivity}=event.data;
+ try{self.postMessage({id,result:AC.scan(image,count,rating,sensitivity)});}
+ catch(e){self.postMessage({id,result:{ok:false,stage:'interrupted',reason:'Reintenta la lectura: '+e.message}});}
+};
+</script><script>/* AulaCheck: same geometry for printing and OMR. No image persistence/network. */
+const AC = (() => {
+  const ABC='ABCD';
+  const esc = x => String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function layout(n,self=false){
+    const rows=n<=3?3:n<=5?5:10,H=175+rows*53+(self?76:0),W=600;
+    return {W,H,rows,markers:[[28,28],[W-28,28],[W-28,H-28],[28,H-28]],orientation:[66,28],bubble:(i,j)=>[187+j*109,150+i*53],selfY:150+rows*53+20,self};
+  }
+  function qrMatrix(value){
+    // QR Model 2 L, byte mode, mask 0. V2 for student IDs; V10 for portal links.
+    const bytes=Array.from(new TextEncoder().encode(value)),version=bytes.length<=32?2:10;
+    if(bytes.length>271)throw Error('QR demasiado largo.');
+    const lens=version===2?[34]:[68,68,69,69],ecc=version===2?10:18,cap=lens.reduce((a,b)=>a+b,0);
+    const bits=[],add=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>>i)&1)};
+    add(4,4);add(bytes.length,version===2?8:16);bytes.forEach(b=>add(b,8));add(0,Math.min(4,cap*8-bits.length));while(bits.length%8)bits.push(0);
+    const data=[];for(let i=0;i<bits.length;i+=8)data.push(bits.slice(i,i+8).reduce((a,b)=>a*2+b,0));
+    for(let i=0;data.length<cap;i++)data.push(i%2?0x11:0xec);
+    const mul=(a,b)=>{let z=0;while(b){if(b&1)z^=a;b>>=1;a=(a<<1)^((a&128)?0x11d:0)}return z;};
+    let gen=[1],root=1;for(let i=0;i<ecc;i++){let next=Array(gen.length+1).fill(0);gen.forEach((v,j)=>{next[j]^=v;next[j+1]^=mul(v,root)});gen=next;root=mul(root,2)}
+    let offset=0;const blocks=lens.map(len=>{const d=data.slice(offset,offset+len);offset+=len;const rem=d.concat(Array(ecc).fill(0));for(let i=0;i<len;i++){const factor=rem[i];for(let j=0;j<gen.length;j++)rem[i+j]^=mul(gen[j],factor)}return {d,e:rem.slice(len)};});
+    const code=[];for(let i=0;i<Math.max(...lens);i++)blocks.forEach(b=>{if(i<b.d.length)code.push(b.d[i])});for(let i=0;i<ecc;i++)blocks.forEach(b=>code.push(b.e[i]));
+    const N=17+4*version,m=Array.from({length:N},()=>Array(N).fill(null));
+    const set=(x,y,b)=>{if(x>=0&&x<N&&y>=0&&y<N)m[y][x]=!!b;};
+    const finder=(cx,cy)=>{for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++){const d=Math.max(Math.abs(x),Math.abs(y));set(cx+x,cy+y,d!==2&&d!==4)}};
+    finder(3,3);finder(N-4,3);finder(3,N-4);
+    const align=version===2?[6,18]:[6,28,50];
+    for(const cy of align)for(const cx of align){if(m[cy][cx]!==null)continue;for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++)set(cx+x,cy+y,Math.max(Math.abs(x),Math.abs(y))!==1);}
+    for(let i=8;i<N-8;i++){if(m[6][i]===null)set(i,6,i%2===0);if(m[i][6]===null)set(6,i,i%2===0)}
+    if(version>=7){let rem=version<<12;for(let i=17;i>=12;i--)if((rem>>i)&1)rem^=0x1f25<<(i-12);const v=(version<<12)|rem;for(let i=0;i<18;i++){const x=N-11+i%3,y=Math.floor(i/3);set(x,y,(v>>i)&1);set(y,x,(v>>i)&1);}}
+    const f=0x77c4,fb=i=>(f>>i)&1;
+    for(let i=0;i<=5;i++)set(8,i,fb(i));set(8,7,fb(6));set(8,8,fb(7));set(7,8,fb(8));for(let i=9;i<15;i++)set(14-i,8,fb(i));
+    for(let i=0;i<8;i++)set(N-1-i,8,fb(i));for(let i=8;i<15;i++)set(8,N-15+i,fb(i));set(8,N-8,true);
+    let k=0;for(let right=N-1;right>=1;right-=2){if(right===6)right=5;for(let vert=0;vert<N;vert++){let y=((right+1)&2)===0?N-1-vert:vert;for(let j=0;j<2;j++){let x=right-j;if(m[y][x]!==null)continue;let b=k<code.length*8?((code[k>>3]>>>(7-(k&7)))&1):0;k++;m[y][x]=!!(b^((x+y)%2===0?1:0));}}}
+    return m;
+  }
+  function qrSvg(value,x,y,size){const m=qrMatrix(value),u=size/(m.length+8);let path='';m.forEach((row,j)=>row.forEach((v,i)=>{if(v)path+='M'+(x+(i+4)*u)+' '+(y+(j+4)*u)+'h'+u+'v'+u+'h-'+u+'z';}));return '<rect x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'" fill="white"/><path d="'+path+'" fill="black"/>';}
+  function ticketSVG(n,self=false,student=null,marks=null){
+    const l=layout(n,self),{W,H}=l;let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" style="display:block;width:100%;height:auto"><rect width="'+W+'" height="'+H+'" fill="white"/>';
+    l.markers.forEach(([x,y])=>s+='<rect x="'+(x-11)+'" y="'+(y-11)+'" width="22" height="22" fill="black"/>');
+    s+='<circle cx="66" cy="28" r="6" fill="black"/><g font-family="Arial,sans-serif" fill="black"><text x="90" y="35" font-size="21" font-weight="bold">AulaCheck · Ticket de salida</text><text x="46" y="58" font-size="14">'+(student?esc((String(student.number)+'. '+student.name).slice(0,46)):'Nombre: _____________________________________')+'</text><text x="46" y="79" font-size="13">Curso: __________________     Fecha: ____ / ____ / ______</text><text x="46" y="101" font-size="11">Marca una X o rellena el círculo. Solo una alternativa por pregunta.</text>';
+    if(student&&student.qr)s+=qrSvg('AC:'+student.qr,493,39,68);
+    for(let j=0;j<4;j++){const[x]=l.bubble(0,j);s+='<text x="'+x+'" y="122" text-anchor="middle" font-size="17" font-weight="bold">'+ABC[j]+'</text>';}
+    for(let i=0;i<l.rows;i++){
+      const[,y]=l.bubble(i,0);s+='<text x="74" y="'+(y+6)+'" font-size="19" font-weight="bold">'+(i+1)+'.</text>';
+      for(let j=0;j<4;j++){const[x]=l.bubble(i,j);s+='<circle cx="'+x+'" cy="'+y+'" r="17" stroke="black" stroke-width="2.7" fill="'+(marks&&marks[i]===j?'black':'white')+'"/>';}
+    }
+    if(self){s+='<text x="46" y="'+(l.selfY-19)+'" font-size="14" font-weight="bold">¿Cómo comprendí la clase?</text>';['Comprendí','Tengo dudas','Necesito ayuda'].forEach((t,j)=>{const x=120+j*180;s+='<circle cx="'+x+'" cy="'+l.selfY+'" r="14" stroke="black" stroke-width="2.5" fill="white"/><text x="'+x+'" y="'+(l.selfY+29)+'" font-size="12" text-anchor="middle">'+t+'</text>';});}
+    s+='<text x="300" y="'+(H-17)+'" text-anchor="middle" font-size="10">AC '+l.rows+(self?' · AUTO':'')+' | Mantén las cuatro marcas visibles.</text></g></svg>';return s;
+  }
+  function solve(a,b){
+    for(let i=0;i<b.length;i++){let k=i;for(let j=i+1;j<b.length;j++)if(Math.abs(a[j][i])>Math.abs(a[k][i]))k=j;if(Math.abs(a[k][i])<1e-9)return null;[a[i],a[k]]=[a[k],a[i]];[b[i],b[k]]=[b[k],b[i]];let d=a[i][i];for(let j=i;j<b.length;j++)a[i][j]/=d;b[i]/=d;for(let r=0;r<b.length;r++){if(r===i)continue;let f=a[r][i];for(let j=i;j<b.length;j++)a[r][j]-=f*a[i][j];b[r]-=f*b[i];}}return b;
+  }
+  function homography(src,dst){const a=[],b=[];for(let i=0;i<4;i++){let[x,y]=src[i],[X,Y]=dst[i];a.push([x,y,1,0,0,0,-x*X,-y*X]);b.push(X);a.push([0,0,0,x,y,1,-x*Y,-y*Y]);b.push(Y);}const h=solve(a,b);return h?(x,y)=>{const d=h[6]*x+h[7]*y+1;return [(h[0]*x+h[1]*y+h[2])/d,(h[3]*x+h[4]*y+h[5])/d]}:null;}
+  function scan(img,n,self=false,sensitivity="grafito"){
+    const {width:w,height:h,data}=img,l=layout(n,self),gray=new Uint8Array(w*h);let hist=new Uint32Array(256);
+    for(let i=0,j=0;i<data.length;i+=4,j++){const g=(data[i]*77+data[i+1]*150+data[i+2]*29)>>8;gray[j]=g;hist[g]++;}
+    let acc=0,lo=0,hi=255;for(let i=0;i<256;i++){acc+=hist[i];if(acc>=gray.length*.005){lo=i;break}}acc=0;for(let i=255;i>=0;i--){acc+=hist[i];if(acc>=gray.length*.10){hi=i;break}}
+    if(hi-lo<30)return {ok:false,reason:'Contraste insuficiente'};
+    const baseThreshold=Math.min(145,lo+(hi-lo)*.45),visited=new Uint8Array(w*h),queue=new Int32Array(w*h);
+    const at=(X,Y)=>{const x=Math.round(X),y=Math.round(Y);return x>=0&&y>=0&&x<w&&y<h?gray[y*w+x]:null;};
+    // Use compact flood fill without allocating one array for every pixel.
+    // A second (darker) threshold separates black paper squares from dark
+    // grain, shadows and other desk texture. The same strict geometric
+    // and printed-grid verification is required before any answer is stored.
+    function components(thresh){
+      visited.fill(0);const candidates=[];
+      for(let p=0;p<gray.length;p++){
+        if(visited[p]||gray[p]>thresh)continue;
+        visited[p]=1;let tail=1,head=0;queue[0]=p;let minX=w,maxX=0,minY=h,maxY=0,sx=0,sy=0;
+        while(head<tail){
+          const q=queue[head++],x=q%w,y=(q/w)|0;
+          minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);sx+=x;sy+=y;
+          let z=q-1;if(x>0&&!visited[z]&&gray[z]<=thresh){visited[z]=1;queue[tail++]=z;}
+          z=q+1;if(x<w-1&&!visited[z]&&gray[z]<=thresh){visited[z]=1;queue[tail++]=z;}
+          z=q-w;if(y>0&&!visited[z]&&gray[z]<=thresh){visited[z]=1;queue[tail++]=z;}
+          z=q+w;if(y<h-1&&!visited[z]&&gray[z]<=thresh){visited[z]=1;queue[tail++]=z;}
+        }
+        const bw=maxX-minX+1,bh=maxY-minY+1,fill=tail/(bw*bh),ratio=bw/bh;
+        if(bw<7||bh<7||bw>=Math.min(w,h)*.15||bh>=Math.min(w,h)*.15||ratio<=.58||ratio>=1.72||fill<.58)continue;
+        const x=sx/tail,y=sy/tail,size=Math.sqrt(tail),center=at(x,y);
+        const rim=[[x-bw*.76,y],[x+bw*.76,y],[x,y-bh*.76],[x,y+bh*.76]].map(p=>at(...p)).filter(v=>v!==null);
+        const contrast=rim.length?rim.reduce((a,b)=>a+b,0)/rim.length-center:0;
+        if(contrast<18)continue;
+        candidates.push({x,y,size,fill,contrast});
+      }
+      return candidates;
+    }
+    let best=null,partial=[];
+    function getAvg(map,x,y,r){let vals=[];for(let dy=-r;dy<=r;dy+=Math.max(1,r/3))for(let dx=-r;dx<=r;dx+=Math.max(1,r/3))if(dx*dx+dy*dy<=r*r){const v=at(...map(x+dx,y+dy));if(v!==null)vals.push(v);}return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null;}
+    function inspect(a,b,c,d){
+      if(a===b||a===c||a===d||b===c||b===d||c===d)return;
+      const arr=[a,b,c,d],sizes=arr.map(p=>p.size);
+      if(Math.max(...sizes)/Math.min(...sizes)>2.1)return;
+      const top=Math.hypot(b.x-a.x,b.y-a.y),bot=Math.hypot(c.x-d.x,c.y-d.y),left=Math.hypot(d.x-a.x,d.y-a.y),right=Math.hypot(c.x-b.x,c.y-b.y);
+      // Correctly ordered convex corners; portrait camera may have ample room
+      // above or below the small landscape ticket.
+      if(b.x<=a.x||c.x<=d.x||d.y<=a.y||c.y<=b.y||Math.min(top,bot)<w*.24||Math.min(left,right)<Math.min(w,h)*.20)return;
+      const aspect=(top+bot)/(left+right),expect=(l.W-56)/(l.H-56);
+      if(aspect/expect<.65||aspect/expect>1.5)return;
+      const predicted=(top+bot)/2/(l.W-56)*22,avgSize=sizes.reduce((a,b)=>a+b)/4;
+      if(avgSize/predicted<.48||avgSize/predicted>1.6)return;
+      const map=homography(l.markers,arr.map(p=>[p.x,p.y]));if(!map)return;
+      const black=l.markers.map(([x,y])=>getAvg(map,x,y,6)),white=l.markers.map(([x,y])=>getAvg(map,x+(x<l.W/2?20:-20),y+(y<l.H/2?17:-17),4));
+      if([...black,...white].includes(null))return;
+      const dark=black.reduce((a,b)=>a+b)/4,light=white.reduce((a,b)=>a+b)/4;
+      if(light-dark<60||black.some(v=>v>dark+36)||white.some((v,i)=>v-black[i]<42))return;
+      const orient=getAvg(map,66,28,3),near=getAvg(map,83,28,3);
+      if(orient===null||near===null||orient>dark+49||near<light-55||near-orient<30)return;
+      const score=top+bot+left+right-(Math.max(...sizes)-Math.min(...sizes))*8;
+      if(!best||score>best.score)best={map,score,dark,light,points:arr};
+    }
+    const expect=(l.W-56)/(l.H-56);
+    // Prefer the normal centered case, then pair black marks independent of
+    // where the ticket is in the camera (important in a vertical viewport).
+    for(const threshold of [...new Set([Math.round(baseThreshold),Math.round(Math.max(40,baseThreshold*.72)),Math.round(Math.min(175,baseThreshold+24))])]){
+      const cs=components(threshold);
+      const rank=cs.slice().sort((a,b)=>(b.contrast+b.fill*30+Math.min(b.size,24))-(a.contrast+a.fill*30+Math.min(a.size,24))).slice(0,32);
+      if(rank.length>partial.length)partial=rank.slice(0,8).map(p=>[p.x,p.y]);
+      if(rank.length<4)continue;
+      const dirs=[[0,0],[w,0],[w,h],[0,h]],sets=dirs.map(([x,y],i)=>rank.filter(c=>(i===0||i===3?c.x<w*.64:c.x>w*.36)&&(i===0||i===1?c.y<h*.64:c.y>h*.36)).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y)).slice(0,5));
+      for(const a of sets[0])for(const b of sets[1])for(const c of sets[2])for(const d of sets[3])inspect(a,b,c,d);
+      if(!best){
+        for(const a of rank)for(const b of rank){
+          const dx=b.x-a.x,dy=b.y-a.y;
+          if(dx<w*.24||Math.abs(dy)>dx*.46||a.size/b.size<.48||a.size/b.size>2.1)continue;
+          const D=Math.hypot(dx,dy)/expect,px=-dy/expect,py=dx/expect;
+          const nearest=(x,y)=>rank.filter(q=>q!==a&&q!==b&&Math.hypot(q.x-x,q.y-y)<D*.46).sort((q,r)=>Math.hypot(q.x-x,q.y-y)-Math.hypot(r.x-x,r.y-y)).slice(0,4);
+          for(const d of nearest(a.x+px,a.y+py))for(const c of nearest(b.x+px,b.y+py))inspect(a,b,c,d);
+        }
+      }
+      if(best)break;
+    }
+    if(!best)return {ok:false,stage:'corners',partialPoints:partial,reason:partial.length<4?'Busca los cuatro cuadros negros; acércate un poco.':'Ajusta la inclinación o iluminación; mantén los cuatro cuadros visibles.'};
+    const {map,dark,light}=best;
+    // Refine the printed answer grid against its own ring outlines. Small
+    // print offsets, paper curl and blurred borders can move the apparent
+    // center even when the four alignment squares are correctly detected.
+    // Never use inactive rows to align or validate an answer grid.
+    const activePositions=Array.from({length:n},(_,i)=>[0,1,2,3].map(j=>l.bubble(i,j))).flat();
+    const circleDirections=Array.from({length:16},(_,i)=>[Math.cos(i*Math.PI/8),Math.sin(i*Math.PI/8)]);
+    function ringScore(x,y,radius=17){
+      let hits=0,contrast=0,valid=0;
+      for(const [dx,dy] of circleDirections){
+        const outside=at(...map(x+dx*(radius+6),y+dy*(radius+6)));
+        const ring=[radius-1.5,radius,radius+1.5].map(r=>at(...map(x+dx*r,y+dy*r))).filter(v=>v!==null);
+        if(outside===null||!ring.length)continue;
+        const d=outside-Math.min(...ring);valid++;hits+=d>=Math.max(18,(light-dark)*.16)?1:0;contrast+=Math.max(0,Math.min(1,d/Math.max(28,(light-dark)*.50)));
+      }
+      return valid>=12?(.7*hits+.3*contrast)/valid:0;
+    }
+    function gridFit(dx,dy){
+      const scores=activePositions.map(([x,y])=>ringScore(x+dx,y+dy));
+      const mean=scores.reduce((a,b)=>a+b,0)/scores.length;
+      const supported=scores.filter(v=>v>=.38).length/scores.length;
+      return {dx,dy,mean,supported,score:mean+supported*.13-.0018*Math.hypot(dx,dy)};
+    }
+    let fit=gridFit(0,0);
+    // Check alternatives only when the original grid has a weak fit.
+    if(fit.mean<.80||fit.supported<.90){
+      for(let dy=-15;dy<=15;dy+=3)for(let dx=-15;dx<=15;dx+=3){const f=gridFit(dx,dy);if(f.score>fit.score)fit=f;}
+      const center=fit;
+      for(let dy=center.dy-2;dy<=center.dy+2;dy++)for(let dx=center.dx-2;dx<=center.dx+2;dx++){const f=gridFit(dx,dy);if(f.score>fit.score)fit=f;}
+    }
+    if(fit.supported<.70||fit.mean<.43)return {ok:false,stage:'grid',points:best.points.map(p=>[p.x,p.y]),reason:'Cuatro cuadros ubicados. Mantén la hoja estable para reconocer los círculos.'};
     const positions=Array.from({length:n},(_,i)=>[0,1,2,3].map(j=>{
       const [x,y]=l.bubble(i,j);let bx=x+fit.dx,by=y+fit.dy,score=ringScore(bx,by);
       // A limited local correction for perspective/printing variation. Penalize
@@ -261,7 +548,7 @@ const AC = (() => {
 if(typeof module!=='undefined')module.exports=AC;
 
 const $=s=>document.querySelector(s),ABC=AC.ABC,esc=AC.esc;
-const st={packet:null,bridgeInit:null,records:new Map(),existing:new Map(),student:null,mode:'manual',sensitivity:'grafito',auto:true,sync:false,bridgeReady:false,stream:null,detector:null,loop:false,reading:false,candidate:null,stable:0,observations:0,lastVisual:null,lastSig:'',blocked:false,clearFrames:0,review:null,send:new Map(),audio:null,generation:0,queueBusy:false,queueTimer:null,retryMs:1500,syncInfo:'',fatal:false};
+const st={packet:null,bridgeInit:null,records:new Map(),existing:new Map(),student:null,mode:'manual',sensitivity:'grafito',auto:true,sync:false,bridgeReady:false,stream:null,detector:null,loop:false,reading:false,cameraEpoch:0,loopTimer:null,worker:null,workerPending:null,workerDisabled:false,frameNo:0,lastVideoTime:null,lastFrameAt:0,candidate:null,stable:0,observations:0,lastVisual:null,lastSig:'',blocked:false,clearFrames:0,review:null,send:new Map(),audio:null,generation:0,queueBusy:false,queueTimer:null,retryMs:1500,syncInfo:'',fatal:false};
 const form=$('#loader'), main=$('#scanner'), vid=$('#video'), canvas=$('#frame'), ctx=canvas.getContext('2d',{willReadFrequently:true}), message=$('#message');
 const uuid=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
 const statusLabel={ok:'Registrado',absent:'Ausente',noresponse:'Sin respuesta',pending:'Pendiente'};
@@ -309,22 +596,25 @@ function alignmentFeedback(r){
  if(!st.stream||!st.packet||!w||!h){svg.setAttribute('hidden','');label.hidden=true;cameraVisual(null);return;}
  // "hidden" is an HTML attribute; use it explicitly on SVG so it works across mobile browsers.
  svg.removeAttribute('hidden');label.hidden=false;
- const points=r&&r.ok&&Array.isArray(r.points)&&r.points.length===4&&r.points.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite))?r.points:null;
- const state=st.blocked?'remove':st.review?'review':points?'detected':'search';
- const hint=st.blocked?'Retira el ticket para continuar.':st.review?'Revisa las alternativas antes de guardar.':points?'Cuatro marcas detectadas · mantén la hoja estable.':'Calza los cuatro cuadros negros dentro de las guías.';
+ const validPoint=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);
+ const points=r&&Array.isArray(r.points)&&r.points.length===4&&r.points.every(validPoint)?r.points:null;
+ const partial=!points&&Array.isArray(r?.partialPoints)?r.partialPoints.filter(validPoint).slice(0,8):[];
+ const state=st.blocked?'remove':st.review?'review':r?.ok&&points?'detected':points?'grid':partial.length?'partial':'search';
+ const hint=st.blocked?'Retira el ticket anterior para continuar.':st.review?'Revisa las alternativas antes de guardar.':r?.ok&&points?'Cuatro marcas detectadas · mantén la hoja estable.':r?.reason||'Calza los cuatro cuadros negros dentro de las guías.';
  const {anchors,side}=guideGeometry(w,h,st.packet.count,st.packet.selfAssessment,points);
  svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.dataset.state=state;label.dataset.state=state;
  if(label.textContent!==hint)label.textContent=hint;
  const path=anchors.map(([x,y])=>x.toFixed(2)+','+y.toFixed(2)).join(' ');
  const rects=anchors.map(([x,y])=>'<rect class="guide-square" x="'+(x-side/2).toFixed(2)+'" y="'+(y-side/2).toFixed(2)+'" width="'+side.toFixed(2)+'" height="'+side.toFixed(2)+'" rx="'+(side*.08).toFixed(2)+'"/>').join('');
- const overlay=points?(st.review?.r?.rows||(st.blocked&&st.lastVisual?st.lastVisual.rows:r.rows)||[]).map((q,i)=>{
+ const overlay=points&&r?.ok?(st.review?.r?.rows||(st.blocked&&st.lastVisual?st.lastVisual.rows:r.rows)||[]).map((q,i)=>{
    const row=r.rows?.[i],geo=row?.geometry;if(!geo)return '';
    const found=q.state==='ok'?[q.value]:q.candidates||[];
    const marks=found.map(j=>{const g=geo[j];return g?'<circle class="answer-mark '+(q.state==='ok'?'read':'uncertain')+'" cx="'+g.x.toFixed(2)+'" cy="'+g.y.toFixed(2)+'" r="'+g.r.toFixed(2)+'"/>':'';}).join('');
    const g=geo[0];return marks+(q.state!=='ok'&&g?'<text class="answer-help" x="'+(g.x-g.r*2.1).toFixed(2)+'" y="'+(g.y+g.r*.4).toFixed(2)+'" font-size="'+(g.r*1.6).toFixed(2)+'">?</text>':'');
  }).join(''):'';
- svg.innerHTML='<polygon class="guide-line" points="'+path+'"/>'+rects+overlay;
- cameraVisual(points?r:null);
+ const found=partial.map(([x,y])=>'<circle class="candidate-point" cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" r="'+Math.max(6,side*.23).toFixed(2)+'"/>').join('');
+ svg.innerHTML='<polygon class="guide-line" points="'+path+'"/>'+rects+found+overlay;
+ cameraVisual(r?.ok?r:null);
 }
 function cameraVisual(r=null){
  const panel=$('#cameraFeedback'),receipt=$('#cameraReceipt'),answers=$('#liveAnswers');
@@ -344,6 +634,36 @@ function cameraVisual(r=null){
 function setPreviewAspect(){
  if(vid.videoWidth&&vid.videoHeight)document.querySelector('.viewport').style.setProperty('--frame-aspect',vid.videoWidth+' / '+vid.videoHeight);
 }
+// The heavy OMR work runs independently of the camera UI whenever the
+// browser supports Worker. A stalled/failed worker is terminated; the next
+// frame uses the existing synchronous reader, without reloading the session.
+function disposeOMR(reason='Lectura reiniciada'){
+ const pending=st.workerPending;st.workerPending=null;
+ if(pending){clearTimeout(pending.timer);pending.resolve({ok:false,stage:'interrupted',reason});}
+ try{st.worker?.terminate()}catch(_){}
+ st.worker=null;
+}
+function scanFrame(image,count,self,sensitivity){
+ if(st.workerDisabled||typeof Worker==='undefined')return Promise.resolve(AC.scan(image,count,self,sensitivity));
+ if(!st.worker){
+   try{
+     const source=$('#omrWorkerSource')?.textContent;
+     if(!source)throw Error('Motor no disponible');
+     const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+     try{st.worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
+     const worker=st.worker;worker.onmessage=e=>{if(st.worker!==worker)return;const p=st.workerPending;if(!p||e.data?.id!==p.id)return;st.workerPending=null;clearTimeout(p.timer);p.resolve(e.data.result||{ok:false,reason:'Lectura incompleta'});};
+     worker.onerror=()=>{if(st.worker!==worker)return;st.workerDisabled=true;disposeOMR('Reanudando la lectura…');};
+   }catch(_){st.workerDisabled=true;return Promise.resolve(AC.scan(image,count,self,sensitivity));}
+ }
+ return new Promise(resolve=>{
+   const id=st.frameNo;
+   const timer=setTimeout(()=>{st.workerDisabled=true;disposeOMR('El análisis tardó demasiado; reintentando…');},4500);
+   st.workerPending={id,timer,resolve};
+   try{st.worker.postMessage({id,image:{width:image.width,height:image.height,data:image.data},count,self,sensitivity},[image.data.buffer]);}
+   catch(_){st.workerDisabled=true;disposeOMR('Reanudando la lectura…');}
+ });
+}
+function heartbeat(text){const el=$('#scanHeartbeat');if(el&&el.textContent!==text)el.textContent=text;}
 async function startCamera(){
  if(st.stream)return;
  if(!navigator.mediaDevices?.getUserMedia){alertMsg('La cámara requiere HTTPS y un navegador compatible. Abre el escáner directamente, no dentro de un iframe.','error');return;}
@@ -351,28 +671,33 @@ async function startCamera(){
  try{
  st.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:960}}});
  vid.srcObject=st.stream;await vid.play();setPreviewAspect();$('#start').hidden=true;$('#stop').hidden=false;$('#cameraPlaceholder').hidden=true;
- try{if('BarcodeDetector' in window){const supported=await BarcodeDetector.getSupportedFormats();if(supported.includes('qr_code'))st.detector=new BarcodeDetector({formats:['qr_code']})}}catch(e){}
- st.loop=true;alertMsg('Calza los cuatro cuadros negros dentro de las guías.','info');loop();
+ st.detector=null;const activeStream=st.stream;try{if('BarcodeDetector' in window)BarcodeDetector.getSupportedFormats().then(supported=>{if(st.stream===activeStream&&supported.includes('qr_code'))st.detector=new BarcodeDetector({formats:['qr_code']});}).catch(()=>{});}catch(_){}
+ st.loop=true;st.reading=false;st.workerDisabled=false;st.frameNo=0;st.lastVideoTime=null;st.lastFrameAt=Date.now();st.clearFrames=0;resetReading();const epoch=++st.cameraEpoch;$('#restartCamera').hidden=false;heartbeat('Buscando cuadros…');alertMsg('Calza los cuatro cuadros negros dentro de las guías.','info');loop(epoch);
  }catch(e){stopCamera();alertMsg('No fue posible activar la cámara: '+e.message+'. Comprueba los permisos y HTTPS.','error');}
 }
-function stopCamera(){$('#cameraFeedback').hidden=true;$('#liveAnswers').innerHTML='';$('#alignmentGuide').setAttribute('hidden','');$('#alignmentStatus').hidden=true;st.loop=false;st.stream?.getTracks().forEach(t=>t.stop());st.stream=null;vid.srcObject=null;$('#start').hidden=false;$('#stop').hidden=true;$('#cameraPlaceholder').hidden=false;ctx.clearRect(0,0,canvas.width,canvas.height);}
+function stopCamera(){st.cameraEpoch++;clearTimeout(st.loopTimer);st.loopTimer=null;disposeOMR();st.reading=false;$('#restartCamera').hidden=true;heartbeat('Cámara detenida');$('#cameraFeedback').hidden=true;$('#liveAnswers').innerHTML='';$('#alignmentGuide').setAttribute('hidden','');$('#alignmentStatus').hidden=true;st.loop=false;st.stream?.getTracks().forEach(t=>t.stop());st.stream=null;vid.srcObject=null;$('#start').hidden=false;$('#stop').hidden=true;$('#cameraPlaceholder').hidden=false;ctx.clearRect(0,0,canvas.width,canvas.height);}
 function resetReading(){st.stable=0;st.observations=0;st.lastSig='';st.candidate=null;}
 function classifyText(r){return r.state==='doubt'?'Dudosa':r.state==='blank'?'Omitida':ABC[r.value]}
-async function loop(){
- if(!st.loop)return;
+async function loop(epoch=st.cameraEpoch){
+ if(!st.loop||epoch!==st.cameraEpoch)return;
  if(!st.reading){st.reading=true;try{
- if(vid.readyState>=2&&vid.videoWidth&&vid.videoHeight){
-  const scale=Math.min(1,1080/Math.max(vid.videoWidth,vid.videoHeight));canvas.width=Math.round(vid.videoWidth*scale);canvas.height=Math.round(vid.videoHeight*scale);ctx.drawImage(vid,0,0,canvas.width,canvas.height);
+ if(vid.readyState>=2&&vid.videoWidth&&vid.videoHeight&&vid.currentTime!==st.lastVideoTime){
+  st.lastVideoTime=vid.currentTime;st.lastFrameAt=Date.now();st.frameNo++;heartbeat('Analizando · '+st.frameNo);
+  const packet=st.packet,selected=st.student,mode=st.mode,sensitivity=st.sensitivity;
+  const scale=Math.min(1,1080/Math.max(vid.videoWidth,vid.videoHeight));const width=Math.round(vid.videoWidth*scale),height=Math.round(vid.videoHeight*scale);if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}ctx.drawImage(vid,0,0,canvas.width,canvas.height);
   const image=ctx.getImageData(0,0,canvas.width,canvas.height); // RAM only; discarded on next frame.
-  let r=AC.scan(image,st.packet.count,st.packet.selfAssessment,st.sensitivity);
-  if(st.blocked){if(!r.ok){st.clearFrames++;if(st.clearFrames>=3){st.blocked=false;st.clearFrames=0;resetReading();alertMsg('Listo para el siguiente ticket.','info')}}else st.clearFrames=0;}
+  let r=await scanFrame(image,packet.count,packet.selfAssessment,sensitivity);
+  if(!st.loop||epoch!==st.cameraEpoch||packet!==st.packet)return;
+  if(selected!==st.student||mode!==st.mode||sensitivity!==st.sensitivity){resetReading();return;}
+  heartbeat((r.ok?'Lectura activa':r.points?'Ajustando círculos':'Buscando cuadros')+' · '+st.frameNo);
+  if(st.blocked){if(!r.ok&&!r.points&&r.stage!=='interrupted'){st.clearFrames++;if(st.clearFrames>=3){st.blocked=false;st.clearFrames=0;resetReading();alertMsg('Listo para el siguiente ticket.','info')}}else st.clearFrames=0;}
   else if(st.review){/* Operator is reviewing; no auto writes. */}
   else if(!r.ok){resetReading();alertMsg(r.reason,'info');}
   else {
     let student=st.student;
     if(st.mode==='qr'){
       if(!st.detector){alertMsg('Este navegador no ofrece lectura QR nativa. Cambia a modo manual o secuencial.','warn');student=null;}
-      else{const codes=await st.detector.detect(canvas).catch(()=>[]),ids=codes.filter(c=>c.rawValue.startsWith('AC:')).map(c=>c.rawValue.slice(3));const match=st.packet.roster.filter(r=>ids.includes(r.qr));student=match.length===1?match[0].id:null;if(!student)alertMsg('QR no reconocido o no pertenece a esta nómina.','warn')}
+      else{const codes=await Promise.race([st.detector.detect(canvas).catch(()=>[]),new Promise(resolve=>setTimeout(()=>resolve([]),1800))]);if(!st.loop||epoch!==st.cameraEpoch||packet!==st.packet||mode!==st.mode)return;const ids=codes.filter(c=>c.rawValue.startsWith('AC:')).map(c=>c.rawValue.slice(3));const match=st.packet.roster.filter(r=>ids.includes(r.qr));student=match.length===1?match[0].id:null;if(!student)alertMsg('QR no reconocido o no pertenece a esta nómina.','warn')}
     }
     if(student){
       const sig=JSON.stringify([student,r.answers,r.rows.map(x=>x.state),r.rating?.state,r.rating?.value]);
@@ -387,10 +712,10 @@ async function loop(){
       }else alertMsg(uncertain?'Buscando marcas tenues… mantén la hoja estable.':'Marcas detectadas · verificando estabilidad…','info');
     }else if(st.mode!=='qr'){alertMsg('Selecciona un estudiante antes de escanear.','warn')}
   }
-  try{setPreviewAspect();alignmentFeedback(r)}catch(_){/* Guidance is optional; scanning is unchanged. */}
- }
- }catch(e){alertMsg('Lectura interrumpida: '+e.message,'error');}finally{st.reading=false;}}
- if(st.loop)setTimeout(loop,360);
+  try{setPreviewAspect();alignmentFeedback(r)}catch(e){heartbeat('Guías no disponibles · '+st.frameNo);}
+ }else if(Date.now()-st.lastFrameAt>2000){heartbeat('Sin imagen nueva · reinicia la cámara');alertMsg('La cámara no entrega imágenes nuevas. Pulsa Reiniciar cámara.','warn');}
+ }catch(e){if(epoch===st.cameraEpoch)alertMsg('Lectura interrumpida: '+e.message,'error');}
+ finally{if(epoch===st.cameraEpoch)st.reading=false;if(st.loop&&epoch===st.cameraEpoch)st.loopTimer=setTimeout(()=>loop(epoch),270);}}
 }
 function review(student,r,prev){
  st.review={student,r,prev};cameraVisual(r);const name=st.packet.roster.find(x=>x.id===student)?.name||'';
@@ -514,6 +839,7 @@ function exportResults(){
  const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='AulaCheck_respuestas_'+st.packet.session.slice(0,8)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2500);alertMsg('Archivo de respuestas exportado. Impórtalo en AulaCheck para confirmar el registro.','good')
 }
 $('#loadFile').onchange=async e=>{try{install(JSON.parse(await e.target.files[0].text()))}catch(err){$('#loaderError').textContent=err.message}};
+$('#restartCamera').onclick=async()=>{stopCamera();resetReading();await startCamera();};
 $('#start').onclick=startCamera;$('#stop').onclick=()=>{stopCamera();alertMsg('Cámara detenida. Los registros permanecen en memoria.','info')};
 $('#mode').onchange=e=>{st.mode=e.target.value;resetReading();renderTarget();if(st.mode==='qr'&&!st.detector)alertMsg('Inicia la cámara para comprobar si el navegador admite QR.','info')};
 $('#auto').onchange=e=>st.auto=e.target.checked;
