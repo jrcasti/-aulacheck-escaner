@@ -1,59 +1,67 @@
 'use strict';
-// Store only the base deployment URL. Never store credentials, evaluation data or tokens.
-const KEY='aulacheck_android_portal_v1';
-const validPortal=s=>typeof s==='string'&&/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]{15,250}\/exec$/.test(s);
+// Deployment URL confirmed by the AulaCheck administrator. It is a public login
+// endpoint, not a credential. No user inputs, hashes, old settings, or URL
+// parameters are allowed to select a different authentication destination.
+const PORTAL_URL='https://script.google.com/macros/s/AKfycbzKXlzXj6yxSnrH70erLVWKljR-8Fqc5L7vWOJgHzuPTSSILMnmvAAqnUf5ZILmWCzf/exec';
 const $=id=>document.getElementById(id);
-const allowed=new Set(['home','scan','create','tickets','project','results','students','calendar']);
-function portalTarget(url,screen='home'){
- if(!validPortal(url)||!allowed.has(screen))return '';
- const t=new URL(url);t.searchParams.set('mobile','1');t.searchParams.set('screen',screen);return t.href;
+const target=new URL(PORTAL_URL);
+target.searchParams.set('mobile','1');target.searchParams.set('screen','home');
+const portalTarget=target.href;
+let installPrompt=null,requestedLaunch=false,launching=false;
+
+function appStart(){
+ // Supports both a fresh install with the manifest's new start URL and
+ // an existing WebAPK with the previous start URL, as long as it is standalone.
+ try{
+  const standalone=['standalone','fullscreen','minimal-ui'].some(m=>window.matchMedia('(display-mode: '+m+')').matches);
+  const explicit=new URLSearchParams(location.search).get('launch')==='1';
+  return standalone||explicit;
+ }catch(_){return false;}
 }
-function storedPortal(){try{const raw=localStorage.getItem(KEY)||'';return validPortal(raw)?raw:'';}catch(_){return '';}}
-let portal=storedPortal(),installPrompt=null;
-function showSetup(candidate=''){
- $('setup').hidden=false;$('cancelSetup').hidden=!portal;
- $('portalUrl').value=candidate||portal;
- $('setupMessage').textContent='';
+function removeObsoleteSetup(){
+ // Remove only the legacy launcher setting. No scanner records or browser
+ // sessions are removed. Ignore old installation links and forged hashes.
+ try{localStorage.removeItem('aulacheck_android_portal_v1');}catch(_){}
+ try{if(location.hash)history.replaceState(null,'',location.pathname+location.search);}catch(_){}
 }
-function render(){
- $('setup').hidden=!!portal;
- $('openPortal').hidden=!portal;$('actions').hidden=!portal;
- $('status').textContent=!navigator.onLine?'Sin conexión. El menú está disponible; el portal requiere Internet.':portal?'Portal configurado. Utiliza tu cuenta de AulaCheck.':'Conecta tu portal para comenzar.';
- if(portal){
-  $('openPortal').href=portalTarget(portal);
-  document.querySelectorAll('[data-screen]').forEach(el=>{el.href=portalTarget(portal,el.dataset.screen);el.rel='noopener noreferrer';});
- }else{$('openPortal').removeAttribute('href');document.querySelectorAll('[data-screen]').forEach(el=>el.removeAttribute('href'));}
+function renderStatus(){
+ $('status').textContent=navigator.onLine===false?'Sin conexión. Conéctate a Internet para ingresar.':launching?'Abriendo el acceso seguro de AulaCheck…':'Ingresa al portal seguro de AulaCheck.';
 }
-function importedPortal(){
- let value='';
- try{const h=new URLSearchParams(location.hash.slice(1));value=h.get('portal')||'';if(location.hash)history.replaceState(null,'',location.pathname+location.search);}catch(_){}
- return validPortal(value)?value:'';
+function launchPortal(){
+ if(launching||navigator.onLine===false){renderStatus();return;}
+ launching=true;renderStatus();
+ try{location.replace(portalTarget);}catch(_){launching=false;renderStatus();}
 }
-render();
-const candidate=importedPortal();
-if(candidate&&candidate!==portal){showSetup(candidate);$('setupMessage').textContent='Confirma que el enlace proviene de tu administrador.';}
-$('settings').addEventListener('click',()=>showSetup());
-$('cancelSetup').addEventListener('click',()=>{render();});
-$('setupForm').addEventListener('submit',e=>{
- e.preventDefault();const next=$('portalUrl').value.trim();
- if(!validPortal(next)){$('setupMessage').textContent='Usa el enlace exacto de Google Apps Script que termina en /exec, sin parámetros adicionales.';return;}
- portal=next;
- let saved=true;try{localStorage.setItem(KEY,portal);}catch(_){saved=false;}
- render();if(!saved)$('status').textContent='Portal configurado por ahora; el navegador no permite guardar la configuración.';$('openPortal').focus();
-});
-window.addEventListener('offline',()=>render());window.addEventListener('online',()=>render());
-function installed(){
- const standalone=window.matchMedia('(display-mode: standalone)').matches;
- if(standalone){$('installButton').hidden=true;$('installHelp').textContent='AulaCheck está abierto como aplicación instalada.';}
+
+// Register the launcher-only worker, but do not block the user's login on it.
+// Cache-busted assets let existing installations load this update immediately
+// on the next online page load instead of running the old setup screen.
+if('serviceWorker' in navigator&&location.protocol==='https:'){
+ try{navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});}catch(_){}
 }
+removeObsoleteSetup();
+$('openPortal').href=portalTarget;
+requestedLaunch=appStart();
+if(requestedLaunch)$('installPanel').hidden=true;
+renderStatus();
+window.addEventListener('offline',()=>renderStatus());
+window.addEventListener('online',()=>{renderStatus();if(requestedLaunch)launchPortal();});
+// If the browser is offline, retain a retry link and wait for connection.
+$('openPortal').addEventListener('click',e=>{if(navigator.onLine===false){e.preventDefault();renderStatus();}});
 window.addEventListener('beforeinstallprompt',e=>{
- e.preventDefault();installPrompt=e;$('installButton').hidden=false;$('installHelp').textContent='Añade AulaCheck a tu pantalla principal para abrirlo como una app.';
+ if(requestedLaunch)return;
+ e.preventDefault();installPrompt=e;$('installButton').hidden=false;
+ $('installHelp').textContent='Añade AulaCheck a tu pantalla principal. Su icono abrirá directamente el acceso.';
 });
 $('installButton').addEventListener('click',async()=>{
  if(!installPrompt)return;
  const p=installPrompt;installPrompt=null;$('installButton').hidden=true;
- try{await p.prompt();const result=await p.userChoice;if(result?.outcome==='accepted')$('installHelp').textContent='AulaCheck se está añadiendo a tu pantalla principal.';else $('installHelp').textContent='Puedes instalarla después desde el menú de Chrome.';}catch(_){$('installHelp').textContent='Usa el menú de Chrome para añadirla a la pantalla principal.';}
+ try{
+  await p.prompt();const result=await p.userChoice;
+  $('installHelp').textContent=result?.outcome==='accepted'?'AulaCheck se está añadiendo. Abre su icono para ingresar.':'Puedes instalarla después desde el menú de Chrome.';
+ }catch(_){$('installHelp').textContent='Usa el menú de Chrome para añadirla a la pantalla principal.';}
 });
-window.addEventListener('appinstalled',()=>{installPrompt=null;$('installButton').hidden=true;$('installHelp').textContent='AulaCheck se instaló. Puedes abrirlo desde tu pantalla principal.';});
-installed();
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
+window.addEventListener('appinstalled',()=>{
+ installPrompt=null;$('installButton').hidden=true;$('installHelp').textContent='AulaCheck se instaló. Abre el icono para ingresar directamente.';
+});
+if(requestedLaunch)launchPortal();

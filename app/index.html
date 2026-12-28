@@ -8,55 +8,30 @@
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
 <title>AulaCheck App</title>
-<link rel="manifest" href="./manifest.webmanifest">
+<link rel="manifest" href="./manifest.webmanifest?v=1.0.1">
 <link rel="icon" href="./icon-192.png">
-<link rel="stylesheet" href="./app.css">
-<script defer src="./app.js"></script>
+<link rel="stylesheet" href="./app.css?v=1.0.1">
+<script defer src="./app.js?v=1.0.1"></script>
 </head>
 <body>
 <header class="top">
   <img src="./icon-192.png" width="46" height="46" alt="">
   <div><strong>AulaCheck</strong><small>Aplicación docente</small></div>
-  <button id="settings" type="button" title="Configurar portal" aria-label="Configurar portal">⚙</button>
 </header>
 <main>
   <section class="hero">
     <h1>AulaCheck App</h1>
-    <p>Prepara, aplica y revisa tus tickets desde el celular.</p>
-    <a id="openPortal" class="primary" href="#" hidden>Ingresar a AulaCheck <span aria-hidden="true">›</span></a>
-    <p id="status" role="status" aria-live="polite" class="status">Conecta tu portal para comenzar.</p>
+    <p>Accede con tu correo y contraseña habituales.</p>
+    <a id="openPortal" class="primary" href="https://script.google.com/macros/s/AKfycbzKXlzXj6yxSnrH70erLVWKljR-8Fqc5L7vWOJgHzuPTSSILMnmvAAqnUf5ZILmWCzf/exec?mobile=1&amp;screen=home" rel="noreferrer">Ingresar a AulaCheck <span aria-hidden="true">›</span></a>
+    <p id="status" role="status" aria-live="polite" class="status">Ingresa al portal seguro de AulaCheck.</p>
   </section>
-  <section id="setup" class="panel" hidden>
-    <h2>Conectar AulaCheck</h2>
-    <p>Pega el enlace del portal que te entregó tu administrador, o escanea el QR de instalación desde Ayuda en AulaCheck.</p>
-    <form id="setupForm">
-      <label for="portalUrl">Enlace del portal</label>
-      <input id="portalUrl" type="url" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
-      <p id="setupMessage" role="alert" class="error"></p>
-      <button class="primary" type="submit">Conectar portal</button>
-      <button id="cancelSetup" class="secondary" type="button" hidden>Cancelar</button>
-    </form>
-  </section>
-  <section id="actions" hidden>
-    <h2>Accesos rápidos</h2>
-    <a class="scan" data-screen="scan" href="#"><span class="scan-icon" aria-hidden="true">▣</span><span><strong>Escanear tickets</strong><small>Abre una evaluación en curso</small></span><span aria-hidden="true">›</span></a>
-    <div class="tiles">
-      <a data-screen="create" href="#"><span aria-hidden="true">✧</span><strong>Crear con IA</strong></a>
-      <a data-screen="tickets" href="#"><span aria-hidden="true">▤</span><strong>Mis tickets</strong></a>
-      <a data-screen="project" href="#"><span aria-hidden="true">▶</span><strong>Proyección</strong></a>
-      <a data-screen="results" href="#"><span aria-hidden="true">▥</span><strong>Resultados</strong></a>
-      <a data-screen="students" href="#"><span aria-hidden="true">♙</span><strong>Mis cursos</strong></a>
-      <a data-screen="calendar" href="#"><span aria-hidden="true">▦</span><strong>Calendario</strong></a>
-    </div>
-    <p class="muted small">Los accesos abren el portal seguro en su versión móvil. Ingresa con tu cuenta de AulaCheck; el navegador puede pedirte autenticar de nuevo.</p>
-  </section>
-  <section class="panel install">
-    <h2>Instala en Android</h2>
-    <p id="installHelp">En Chrome, abre el menú ⋮ y elige «Instalar aplicación» o «Añadir a pantalla principal».</p>
+  <section class="panel install" id="installPanel">
+    <h2>Instalar en Android</h2>
+    <p id="installHelp">En Chrome, abre el menú ⋮ y elige «Instalar aplicación» o «Añadir a pantalla principal». Después, abre el icono de AulaCheck para ingresar directamente.</p>
     <button id="installButton" class="secondary" type="button" hidden>Instalar AulaCheck</button>
   </section>
-  <footer>App v1.0.0 · AulaCheck</footer>
+  <footer>App v1.0.1 · AulaCheck</footer>
 </main>
-<noscript>Activa JavaScript para conectar el portal AulaCheck.</noscript>
+<noscript>Para abrir automáticamente el portal desde la aplicación, activa JavaScript. También puedes pulsar Ingresar a AulaCheck.</noscript>
 </body>
 </html>
