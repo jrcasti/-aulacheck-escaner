@@ -1,0 +1,15 @@
+Contenido curricular: Ministerio de Educación de Chile, Unidad de Currículum
+y Evaluación — https://www.curriculumnacional.cl/.
+Datos estructurados por mineduc-curriculum-db (eweinberg-nido/mineduc-scape);
+copia consultada: https://github.com/felirami/mineduc-scapev2/
+Dataset: data/mineduc_curriculum_full.json, compilado 2026-09-06, schema 2.0.0.
+Licencia de datos: https://github.com/felirami/mineduc-scapev2/blob/main/LICENSE-DATA
+Estructura, identificadores y empaquetado del dataset: CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+Los enunciados de los objetivos provienen de las bases curriculares normativas.
+Este es un producto independiente, no oficial y no avalado por MINEDUC.
+Transformación AulaCheck: recorte a 1°–8° básico, objetivos vigentes según
+la fuente, campos de código/eje/enunciado/enlace y grupos de habilidad;
+no se han incorporado textos de indicadores ni habilidades actitudinales.
+Las reglas de búsqueda y propuestas de habilidad son orientativas, no
+clasificaciones oficiales automáticas. Verifica el objetivo en su fuente.
