@@ -9,7 +9,7 @@ import java.nio.charset.StandardCharsets;
 final class NativeRpc {
     // The administrator confirmed this exact deployment. It is a login URL,
     // not a credential or an API key. No UI permits replacing it.
-    static final String ENDPOINT="https://script.google.com/macros/s/AKfycbzKXlzXj6yxSnrH70erLVWKljR-8Fqc5L7vWOJgHzuPTSSILMnmvAAqnUf5ZILmWCzf/exec";
+    static final String ENDPOINT="https://script.google.com/macros/s/AKfycbwt1UfsTo29KhfJWLYiJr92GM50G2Zxhmsh2rvKlVcBXWEhsaQR8EDLSDl3n3b07-BA/exec";
     static final class RpcError extends Exception {
         final String code;
         RpcError(String code,String message){super(message);this.code=code;}
